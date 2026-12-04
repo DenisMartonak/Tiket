@@ -32,3 +32,19 @@ test('parallel bets cannot spend the same points, and parallel retries are one b
   expect(race.map((r) => r.error?.message ?? 'ok').sort()).toEqual(['insufficient_points', 'ok'])
   expect(await balance()).toBe(300)
 })
+
+test('parallel cancellations pay back once, and parallel retries of an edit are one edit', async () => {
+  const before = await balance()
+  const { data: first } = await bet(crypto.randomUUID(), 100)
+  const ref = crypto.randomUUID()
+  const edit = () => user.client.rpc('replace_ticket', { p_ticket: first, p_ref: ref, p_stake: 50, p_selections: [{ match_id: matchId, pick: 'draw', odds: 3 }] })
+  const edits = await Promise.all([edit(), edit(), edit(), edit()])
+  expect(edits.map((r) => r.error)).toEqual([null, null, null, null])
+  expect(new Set(edits.map((r) => r.data)).size).toBe(1)
+  expect(await balance()).toBe(before - 50)
+
+  const cancels = await Promise.all(Array.from({ length: 5 }, () => user.client.rpc('cancel_ticket', { p_ticket: edits[0].data })))
+  expect(cancels.map((r) => r.error)).toEqual([null, null, null, null, null])
+  expect(cancels.map((r) => r.data).sort()).toEqual([false, false, false, false, true])
+  expect(await balance()).toBe(before)
+})
