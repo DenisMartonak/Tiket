@@ -1,2 +1,0 @@
-sk.tiket.updater
-xml update_paths
