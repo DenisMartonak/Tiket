@@ -96,6 +96,13 @@ GitHub builds, tests and publishes it in about half an hour. If the release need
 run `npx supabase db push --remote` first, and keep the database working with the older app, because
 not everybody updates at once.
 
+### 5. Download page
+
+`site/` is the page to send to friends: https://denismartonak.github.io/Tiket/. Its button always
+leads to the newest release, so it needs no change when a new version comes out. Turn it on once in
+**Settings, Pages, Source: GitHub Actions**, then run **Actions, Website, Run workflow**. After that,
+every pushed change in `site/` is published by itself.
+
 ## Running the game
 
 All of this happens in the SQL editor of the Supabase dashboard.
