@@ -1,0 +1,145 @@
+{
+  "tabs": {
+    "matches": "Zápasy",
+    "bets": "Moje tikety",
+    "leaderboard": "Rebríček",
+    "profile": "Profil"
+  },
+  "points_one": "{{formatted}} bod",
+  "points_few": "{{formatted}} body",
+  "points_many": "{{formatted}} bodu",
+  "points_other": "{{formatted}} bodov",
+  "common": {
+    "retry": "Skúsiť znova",
+    "cancel": "Zrušiť",
+    "save": "Uložiť",
+    "loading": "Načítava sa",
+    "back": "Späť"
+  },
+  "auth": {
+    "tagline": "Tipuj s kamarátmi. Hrá sa o body, nie o peniaze.",
+    "email": "E-mail",
+    "password": "Heslo",
+    "name": "Meno v hre",
+    "signIn": "Prihlásiť sa",
+    "signUp": "Vytvoriť účet",
+    "toSignUp": "Ešte nemáš účet? Vytvor si ho",
+    "toSignIn": "Už máš účet? Prihlás sa",
+    "nameInvalid": "Zadaj meno dlhé 1 až 30 znakov.",
+    "emailInvalid": "Zadaj platný e-mail.",
+    "passwordShort": "Heslo musí mať aspoň 8 znakov.",
+    "forgot": "Zabudnuté heslo ti zmení správca hry."
+  },
+  "matches": {
+    "all": "Všetko",
+    "hockey": "Hokej",
+    "football": "Futbal",
+    "empty": "Teraz nie sú žiadne zápasy s kurzami. Hokejové kurzy sa zvyknú objaviť až v deň zápasu.",
+    "oddsUpdated": "Kurzy z {{time}}",
+    "regulation": "Hokej sa vyhodnocuje po 60 minútach. Predĺženie znamená remízu."
+  },
+  "pick": {
+    "home": "Domáci",
+    "draw": "Remíza",
+    "away": "Hostia"
+  },
+  "leagues": {
+    "nhl": "NHL",
+    "sk_hockey": "Slovenská extraliga",
+    "cz_hockey": "Česká extraliga",
+    "at_hockey": "ICE Hockey League",
+    "sk_football": "Slovenská liga",
+    "cz_football": "Česká liga",
+    "at_football": "Rakúska Bundesliga",
+    "it_football": "Serie A"
+  },
+  "slip": {
+    "title": "Tiket",
+    "empty": "Na tikete nič nie je. Ťukni na kurz pri zápase.",
+    "picks_one": "{{count}} tip",
+    "picks_few": "{{count}} tipy",
+    "picks_many": "{{count}} tipu",
+    "picks_other": "{{count}} tipov",
+    "totalOdds": "Celkový kurz",
+    "stake": "Stávka",
+    "max": "Všetko",
+    "payout": "Možná výhra",
+    "place": "Podať tiket",
+    "placeNewOdds": "Podať s novými kurzami",
+    "final": "Podaný tiket sa nedá zrušiť.",
+    "remove": "Odstrániť z tiketu",
+    "started": "Zápas už začal. Odstráň ho z tiketu.",
+    "full": "Na tikete môže byť najviac 10 zápasov.",
+    "stakeInvalid": "Zadaj celé číslo, aspoň 1.",
+    "placed": "Tiket je podaný"
+  },
+  "bets": {
+    "pending": "Čakajú na výsledok",
+    "settled": "Vyhodnotené",
+    "empty": "Zatiaľ žiadne tikety. Vyber si zápas a ťukni na kurz.",
+    "browse": "Pozrieť zápasy"
+  },
+  "status": {
+    "pending": "Čaká",
+    "won": "Výhra",
+    "lost": "Prehra",
+    "refunded": "Vrátené",
+    "void": "Zrušené"
+  },
+  "ticket": {
+    "paidOut": "Vyplatené",
+    "placedAt": "Podaný {{time}}",
+    "missing": "Tento tiket nie je dostupný.",
+    "score": "Výsledok {{score}}"
+  },
+  "leaderboard": {
+    "daysLeft_one": "Kolo končí o {{count}} deň",
+    "daysLeft_few": "Kolo končí o {{count}} dni",
+    "daysLeft_many": "Kolo končí o {{count}} dňa",
+    "daysLeft_other": "Kolo končí o {{count}} dní",
+    "endsToday": "Kolo končí dnes o polnoci",
+    "rule": "Do celkového skóre sa počíta všetko nad 1000 bodov na konci kola.",
+    "finishing": "Kolo {{number}} ešte čaká na výsledky.",
+    "thisRound": "Toto kolo",
+    "total": "Celkom"
+  },
+  "profile": {
+    "history": "Predchádzajúce kolá",
+    "round": "Kolo {{number}}",
+    "noHistory": "Prvé kolo ešte beží.",
+    "tickets": "Vyhodnotené tikety",
+    "noTickets": "Zatiaľ žiadne vyhodnotené tikety.",
+    "language": "Jazyk",
+    "notifications": "Upozornenia na výsledky tiketov",
+    "notificationsDenied": "Upozornenia sú vypnuté v nastaveniach telefónu.",
+    "notificationsUnavailable": "Upozornenia na tomto telefóne nefungujú.",
+    "openSettings": "Otvoriť nastavenia",
+    "changePicture": "Zmeniť fotku",
+    "editName": "Zmeniť meno",
+    "signOut": "Odhlásiť sa"
+  },
+  "push": {
+    "channel": "Výsledky tiketov"
+  },
+  "errors": {
+    "not_signed_in": "Prihlás sa znova.",
+    "invalid_stake": "Zadaj celé číslo, aspoň 1.",
+    "invalid_selection": "Tiket sa nepodarilo prečítať. Vytvor ho znova.",
+    "too_many_selections": "Na tikete môže byť najviac 10 zápasov.",
+    "duplicate_match": "Každý zápas môže byť na tikete len raz.",
+    "match_unavailable": "Na jeden zo zápasov sa už nedá staviť. Odstráň ho z tiketu.",
+    "match_started": "Jeden zo zápasov už začal. Odstráň ho z tiketu.",
+    "match_after_round": "Jeden zo zápasov sa hrá až v ďalšom kole.",
+    "odds_changed": "Kurzy sa zmenili. Skontroluj ich a podaj tiket znova.",
+    "insufficient_points": "Na túto stávku nemáš dosť bodov.",
+    "payout_too_large": "Možná výhra je príliš vysoká. Zníž stávku.",
+    "network": "Server neodpovedá. Skontroluj pripojenie a skús to znova.",
+    "unknown": "Toto sa nepodarilo. Skús to znova.",
+    "invalid_credentials": "Nesprávny e-mail alebo heslo.",
+    "user_already_exists": "Účet s týmto e-mailom už existuje. Prihlás sa.",
+    "weak_password": "Zvoľ si silnejšie heslo.",
+    "email_address_invalid": "Zadaj platný e-mail.",
+    "over_request_rate_limit": "Príliš veľa pokusov. Počkaj pár minút.",
+    "picture_too_large": "Táto fotka sa nedá použiť. Vyber inú."
+  }
+}

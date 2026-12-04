@@ -1,0 +1,139 @@
+{
+  "tabs": {
+    "matches": "Matches",
+    "bets": "My bets",
+    "leaderboard": "Leaderboard",
+    "profile": "Profile"
+  },
+  "points_one": "{{formatted}} point",
+  "points_other": "{{formatted}} points",
+  "common": {
+    "retry": "Try again",
+    "cancel": "Cancel",
+    "save": "Save",
+    "loading": "Loading",
+    "back": "Back"
+  },
+  "auth": {
+    "tagline": "Bet with your friends. For points, not money.",
+    "email": "Email",
+    "password": "Password",
+    "name": "Name in the game",
+    "signIn": "Sign in",
+    "signUp": "Create account",
+    "toSignUp": "No account yet? Create one",
+    "toSignIn": "Already have an account? Sign in",
+    "nameInvalid": "Enter a name of 1 to 30 characters.",
+    "emailInvalid": "Enter a valid email address.",
+    "passwordShort": "Use at least 8 characters for the password.",
+    "forgot": "Forgot your password? The person who runs the game can reset it."
+  },
+  "matches": {
+    "all": "All",
+    "hockey": "Hockey",
+    "football": "Football",
+    "empty": "No matches with odds right now. Hockey odds usually appear on the day of the match.",
+    "oddsUpdated": "Odds from {{time}}",
+    "regulation": "Hockey counts the score after 60 minutes. Overtime means a draw."
+  },
+  "pick": {
+    "home": "Home",
+    "draw": "Draw",
+    "away": "Away"
+  },
+  "leagues": {
+    "nhl": "NHL",
+    "sk_hockey": "Slovak Extraliga",
+    "cz_hockey": "Czech Extraliga",
+    "at_hockey": "ICE Hockey League",
+    "sk_football": "Slovak Superliga",
+    "cz_football": "Czech First League",
+    "at_football": "Austrian Bundesliga",
+    "it_football": "Serie A"
+  },
+  "slip": {
+    "title": "Bet slip",
+    "empty": "The slip is empty. Tap the odds of a match to add it.",
+    "picks_one": "{{count}} pick",
+    "picks_other": "{{count}} picks",
+    "totalOdds": "Total odds",
+    "stake": "Stake",
+    "max": "All in",
+    "payout": "Possible payout",
+    "place": "Place bet",
+    "placeNewOdds": "Place with new odds",
+    "final": "A placed bet cannot be cancelled.",
+    "remove": "Remove from slip",
+    "started": "This match has started. Remove it to continue.",
+    "full": "A slip can hold up to 10 matches.",
+    "stakeInvalid": "Enter a whole number, at least 1.",
+    "placed": "Bet placed"
+  },
+  "bets": {
+    "pending": "Waiting for results",
+    "settled": "Settled",
+    "empty": "No bets yet. Pick a match and tap its odds.",
+    "browse": "See matches"
+  },
+  "status": {
+    "pending": "Pending",
+    "won": "Won",
+    "lost": "Lost",
+    "refunded": "Refunded",
+    "void": "Void"
+  },
+  "ticket": {
+    "paidOut": "Paid out",
+    "placedAt": "Placed {{time}}",
+    "missing": "This bet is not available.",
+    "score": "Score {{score}}"
+  },
+  "leaderboard": {
+    "daysLeft_one": "Round ends in {{count}} day",
+    "daysLeft_other": "Round ends in {{count}} days",
+    "endsToday": "Round ends today at midnight",
+    "rule": "Everything above 1000 points at the end of a round is added to your total.",
+    "finishing": "Round {{number}} is still waiting for results.",
+    "thisRound": "This round",
+    "total": "Total"
+  },
+  "profile": {
+    "history": "Past rounds",
+    "round": "Round {{number}}",
+    "noHistory": "The first round is still running.",
+    "tickets": "Settled bets",
+    "noTickets": "No settled bets yet.",
+    "language": "Language",
+    "notifications": "Notify me when a bet is settled",
+    "notificationsDenied": "Notifications are turned off in the phone settings.",
+    "notificationsUnavailable": "Notifications are not available on this phone.",
+    "openSettings": "Open settings",
+    "changePicture": "Change picture",
+    "editName": "Change name",
+    "signOut": "Sign out"
+  },
+  "push": {
+    "channel": "Bet results"
+  },
+  "errors": {
+    "not_signed_in": "Sign in again.",
+    "invalid_stake": "Enter a whole number, at least 1.",
+    "invalid_selection": "The slip could not be read. Build it again.",
+    "too_many_selections": "A slip can hold up to 10 matches.",
+    "duplicate_match": "Each match can be on the slip only once.",
+    "match_unavailable": "One of the matches is no longer open for bets. Remove it from the slip.",
+    "match_started": "One of the matches has started. Remove it from the slip.",
+    "match_after_round": "One of the matches is played in the next round.",
+    "odds_changed": "The odds have changed. Check them and place the bet again.",
+    "insufficient_points": "You do not have enough points for this stake.",
+    "payout_too_large": "The possible payout is too high. Lower the stake.",
+    "network": "No answer from the server. Check your connection and try again.",
+    "unknown": "That did not work. Try again.",
+    "invalid_credentials": "Wrong email or password.",
+    "user_already_exists": "An account with this email already exists. Sign in instead.",
+    "weak_password": "Choose a stronger password.",
+    "email_address_invalid": "Enter a valid email address.",
+    "over_request_rate_limit": "Too many attempts. Wait a few minutes.",
+    "picture_too_large": "This picture cannot be used. Choose another one."
+  }
+}

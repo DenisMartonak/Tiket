@@ -1,0 +1,139 @@
+{
+  "tabs": {
+    "matches": "Spiele",
+    "bets": "Meine Wetten",
+    "leaderboard": "Rangliste",
+    "profile": "Profil"
+  },
+  "points_one": "{{formatted}} Punkt",
+  "points_other": "{{formatted}} Punkte",
+  "common": {
+    "retry": "Erneut versuchen",
+    "cancel": "Abbrechen",
+    "save": "Speichern",
+    "loading": "Wird geladen",
+    "back": "Zurück"
+  },
+  "auth": {
+    "tagline": "Wette mit Freunden. Um Punkte, nicht um Geld.",
+    "email": "E-Mail",
+    "password": "Passwort",
+    "name": "Name im Spiel",
+    "signIn": "Anmelden",
+    "signUp": "Konto erstellen",
+    "toSignUp": "Noch kein Konto? Erstelle eins",
+    "toSignIn": "Schon ein Konto? Melde dich an",
+    "nameInvalid": "Gib einen Namen mit 1 bis 30 Zeichen ein.",
+    "emailInvalid": "Gib eine gültige E-Mail-Adresse ein.",
+    "passwordShort": "Das Passwort braucht mindestens 8 Zeichen.",
+    "forgot": "Passwort vergessen? Wer das Spiel verwaltet, kann es zurücksetzen."
+  },
+  "matches": {
+    "all": "Alle",
+    "hockey": "Eishockey",
+    "football": "Fußball",
+    "empty": "Gerade gibt es keine Spiele mit Quoten. Eishockey-Quoten erscheinen meist erst am Spieltag.",
+    "oddsUpdated": "Quoten vom {{time}}",
+    "regulation": "Beim Eishockey zählt der Stand nach 60 Minuten. Verlängerung heißt Unentschieden."
+  },
+  "pick": {
+    "home": "Heim",
+    "draw": "Unentschieden",
+    "away": "Auswärts"
+  },
+  "leagues": {
+    "nhl": "NHL",
+    "sk_hockey": "Slowakische Extraliga",
+    "cz_hockey": "Tschechische Extraliga",
+    "at_hockey": "ICE Hockey League",
+    "sk_football": "Slowakische Liga",
+    "cz_football": "Tschechische Liga",
+    "at_football": "Österreichische Bundesliga",
+    "it_football": "Serie A"
+  },
+  "slip": {
+    "title": "Wettschein",
+    "empty": "Der Wettschein ist leer. Tippe bei einem Spiel auf eine Quote.",
+    "picks_one": "{{count}} Tipp",
+    "picks_other": "{{count}} Tipps",
+    "totalOdds": "Gesamtquote",
+    "stake": "Einsatz",
+    "max": "Alles",
+    "payout": "Möglicher Gewinn",
+    "place": "Wette abgeben",
+    "placeNewOdds": "Mit neuen Quoten abgeben",
+    "final": "Eine abgegebene Wette kann nicht storniert werden.",
+    "remove": "Vom Wettschein entfernen",
+    "started": "Das Spiel hat begonnen. Entferne es, um fortzufahren.",
+    "full": "Ein Wettschein fasst höchstens 10 Spiele.",
+    "stakeInvalid": "Gib eine ganze Zahl ein, mindestens 1.",
+    "placed": "Wette abgegeben"
+  },
+  "bets": {
+    "pending": "Warten auf Ergebnisse",
+    "settled": "Ausgewertet",
+    "empty": "Noch keine Wetten. Wähle ein Spiel und tippe auf die Quote.",
+    "browse": "Spiele ansehen"
+  },
+  "status": {
+    "pending": "Offen",
+    "won": "Gewonnen",
+    "lost": "Verloren",
+    "refunded": "Erstattet",
+    "void": "Ungültig"
+  },
+  "ticket": {
+    "paidOut": "Ausgezahlt",
+    "placedAt": "Abgegeben {{time}}",
+    "missing": "Diese Wette ist nicht verfügbar.",
+    "score": "Ergebnis {{score}}"
+  },
+  "leaderboard": {
+    "daysLeft_one": "Runde endet in {{count}} Tag",
+    "daysLeft_other": "Runde endet in {{count}} Tagen",
+    "endsToday": "Runde endet heute um Mitternacht",
+    "rule": "Alles über 1000 Punkte am Rundenende zählt zur Gesamtwertung.",
+    "finishing": "Runde {{number}} wartet noch auf Ergebnisse.",
+    "thisRound": "Diese Runde",
+    "total": "Gesamt"
+  },
+  "profile": {
+    "history": "Frühere Runden",
+    "round": "Runde {{number}}",
+    "noHistory": "Die erste Runde läuft noch.",
+    "tickets": "Ausgewertete Wetten",
+    "noTickets": "Noch keine ausgewerteten Wetten.",
+    "language": "Sprache",
+    "notifications": "Benachrichtigung bei ausgewerteter Wette",
+    "notificationsDenied": "Benachrichtigungen sind in den Telefoneinstellungen deaktiviert.",
+    "notificationsUnavailable": "Benachrichtigungen sind auf diesem Telefon nicht verfügbar.",
+    "openSettings": "Einstellungen öffnen",
+    "changePicture": "Bild ändern",
+    "editName": "Namen ändern",
+    "signOut": "Abmelden"
+  },
+  "push": {
+    "channel": "Wettergebnisse"
+  },
+  "errors": {
+    "not_signed_in": "Melde dich erneut an.",
+    "invalid_stake": "Gib eine ganze Zahl ein, mindestens 1.",
+    "invalid_selection": "Der Wettschein konnte nicht gelesen werden. Erstelle ihn neu.",
+    "too_many_selections": "Ein Wettschein fasst höchstens 10 Spiele.",
+    "duplicate_match": "Jedes Spiel darf nur einmal auf dem Wettschein stehen.",
+    "match_unavailable": "Auf eines der Spiele kann nicht mehr gewettet werden. Entferne es.",
+    "match_started": "Eines der Spiele hat begonnen. Entferne es vom Wettschein.",
+    "match_after_round": "Eines der Spiele findet erst in der nächsten Runde statt.",
+    "odds_changed": "Die Quoten haben sich geändert. Prüfe sie und gib die Wette erneut ab.",
+    "insufficient_points": "Für diesen Einsatz hast du nicht genug Punkte.",
+    "payout_too_large": "Der mögliche Gewinn ist zu hoch. Verringere den Einsatz.",
+    "network": "Keine Antwort vom Server. Prüfe deine Verbindung und versuche es erneut.",
+    "unknown": "Das hat nicht geklappt. Versuche es erneut.",
+    "invalid_credentials": "E-Mail oder Passwort ist falsch.",
+    "user_already_exists": "Mit dieser E-Mail gibt es schon ein Konto. Melde dich an.",
+    "weak_password": "Wähle ein stärkeres Passwort.",
+    "email_address_invalid": "Gib eine gültige E-Mail-Adresse ein.",
+    "over_request_rate_limit": "Zu viele Versuche. Warte ein paar Minuten.",
+    "picture_too_large": "Dieses Bild kann nicht verwendet werden. Wähle ein anderes."
+  }
+}

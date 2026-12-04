@@ -1,0 +1,139 @@
+{
+  "tabs": {
+    "matches": "Meccsek",
+    "bets": "Fogadásaim",
+    "leaderboard": "Ranglista",
+    "profile": "Profil"
+  },
+  "points_one": "{{formatted}} pont",
+  "points_other": "{{formatted}} pont",
+  "common": {
+    "retry": "Újra",
+    "cancel": "Mégse",
+    "save": "Mentés",
+    "loading": "Betöltés",
+    "back": "Vissza"
+  },
+  "auth": {
+    "tagline": "Fogadj a barátaiddal. Pontokért, nem pénzért.",
+    "email": "E-mail",
+    "password": "Jelszó",
+    "name": "Név a játékban",
+    "signIn": "Bejelentkezés",
+    "signUp": "Fiók létrehozása",
+    "toSignUp": "Még nincs fiókod? Hozz létre egyet",
+    "toSignIn": "Már van fiókod? Jelentkezz be",
+    "nameInvalid": "Adj meg egy 1–30 karakteres nevet.",
+    "emailInvalid": "Adj meg egy érvényes e-mail-címet.",
+    "passwordShort": "A jelszó legalább 8 karakter legyen.",
+    "forgot": "Elfelejtetted a jelszavad? A játék kezelője tud újat beállítani."
+  },
+  "matches": {
+    "all": "Mind",
+    "hockey": "Jégkorong",
+    "football": "Labdarúgás",
+    "empty": "Most nincs meccs oddsokkal. A jégkorong oddsai általában a meccs napján jelennek meg.",
+    "oddsUpdated": "Oddsok ideje: {{time}}",
+    "regulation": "Jégkorongnál a 60 perc utáni állás számít. A hosszabbítás döntetlent jelent."
+  },
+  "pick": {
+    "home": "Hazai",
+    "draw": "Döntetlen",
+    "away": "Vendég"
+  },
+  "leagues": {
+    "nhl": "NHL",
+    "sk_hockey": "Szlovák Extraliga",
+    "cz_hockey": "Cseh Extraliga",
+    "at_hockey": "ICE Hockey League",
+    "sk_football": "Szlovák élvonal",
+    "cz_football": "Cseh élvonal",
+    "at_football": "Osztrák Bundesliga",
+    "it_football": "Serie A"
+  },
+  "slip": {
+    "title": "Szelvény",
+    "empty": "A szelvény üres. Koppints egy meccs oddsára.",
+    "picks_one": "{{count}} tipp",
+    "picks_other": "{{count}} tipp",
+    "totalOdds": "Össz-odds",
+    "stake": "Tét",
+    "max": "Mind",
+    "payout": "Lehetséges nyeremény",
+    "place": "Fogadás leadása",
+    "placeNewOdds": "Leadás az új oddsokkal",
+    "final": "A leadott fogadás nem vonható vissza.",
+    "remove": "Törlés a szelvényről",
+    "started": "A meccs már elkezdődött. Töröld a folytatáshoz.",
+    "full": "Egy szelvényen legfeljebb 10 meccs lehet.",
+    "stakeInvalid": "Adj meg egy egész számot, legalább 1-et.",
+    "placed": "Fogadás leadva"
+  },
+  "bets": {
+    "pending": "Eredményre várnak",
+    "settled": "Lezárt",
+    "empty": "Még nincs fogadásod. Válassz meccset, és koppints az oddsra.",
+    "browse": "Meccsek megtekintése"
+  },
+  "status": {
+    "pending": "Függőben",
+    "won": "Nyert",
+    "lost": "Vesztett",
+    "refunded": "Visszatérítve",
+    "void": "Törölve"
+  },
+  "ticket": {
+    "paidOut": "Kifizetve",
+    "placedAt": "Leadva: {{time}}",
+    "missing": "Ez a fogadás nem érhető el.",
+    "score": "Eredmény: {{score}}"
+  },
+  "leaderboard": {
+    "daysLeft_one": "A kör {{count}} nap múlva ér véget",
+    "daysLeft_other": "A kör {{count}} nap múlva ér véget",
+    "endsToday": "A kör ma éjfélkor ér véget",
+    "rule": "A kör végén az 1000 pont feletti rész hozzáadódik az összpontszámhoz.",
+    "finishing": "A(z) {{number}}. kör még eredményekre vár.",
+    "thisRound": "Ez a kör",
+    "total": "Összesen"
+  },
+  "profile": {
+    "history": "Korábbi körök",
+    "round": "{{number}}. kör",
+    "noHistory": "Az első kör még tart.",
+    "tickets": "Lezárt fogadások",
+    "noTickets": "Még nincs lezárt fogadás.",
+    "language": "Nyelv",
+    "notifications": "Értesítés a fogadások eredményéről",
+    "notificationsDenied": "Az értesítések ki vannak kapcsolva a telefon beállításaiban.",
+    "notificationsUnavailable": "Az értesítések ezen a telefonon nem érhetők el.",
+    "openSettings": "Beállítások megnyitása",
+    "changePicture": "Kép módosítása",
+    "editName": "Név módosítása",
+    "signOut": "Kijelentkezés"
+  },
+  "push": {
+    "channel": "Fogadások eredményei"
+  },
+  "errors": {
+    "not_signed_in": "Jelentkezz be újra.",
+    "invalid_stake": "Adj meg egy egész számot, legalább 1-et.",
+    "invalid_selection": "A szelvény nem olvasható. Állítsd össze újra.",
+    "too_many_selections": "Egy szelvényen legfeljebb 10 meccs lehet.",
+    "duplicate_match": "Egy meccs csak egyszer szerepelhet a szelvényen.",
+    "match_unavailable": "Az egyik meccsre már nem lehet fogadni. Töröld a szelvényről.",
+    "match_started": "Az egyik meccs már elkezdődött. Töröld a szelvényről.",
+    "match_after_round": "Az egyik meccset csak a következő körben játsszák.",
+    "odds_changed": "Az oddsok megváltoztak. Nézd át, és add le újra a fogadást.",
+    "insufficient_points": "Ehhez a téthez nincs elég pontod.",
+    "payout_too_large": "A lehetséges nyeremény túl nagy. Csökkentsd a tétet.",
+    "network": "A szerver nem válaszol. Ellenőrizd a kapcsolatot, és próbáld újra.",
+    "unknown": "Ez nem sikerült. Próbáld újra.",
+    "invalid_credentials": "Hibás e-mail-cím vagy jelszó.",
+    "user_already_exists": "Ezzel az e-mail-címmel már van fiók. Jelentkezz be.",
+    "weak_password": "Válassz erősebb jelszót.",
+    "email_address_invalid": "Adj meg egy érvényes e-mail-címet.",
+    "over_request_rate_limit": "Túl sok próbálkozás. Várj néhány percet.",
+    "picture_too_large": "Ez a kép nem használható. Válassz másikat."
+  }
+}
