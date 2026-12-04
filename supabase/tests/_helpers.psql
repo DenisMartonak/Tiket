@@ -1,6 +1,9 @@
 -- Shared by the test files. Runs inside each file's transaction.
 create extension if not exists pgtap with schema extensions;
 set search_path = public, extensions;
+-- Local data from other work must not affect the tests. Undone by the rollback.
+delete from auth.users; delete from public.matches; delete from public.teams;
+delete from public.rounds; delete from public.feed_requests;
 create schema t;
 grant usage on schema t to anon, authenticated, service_role;
 
