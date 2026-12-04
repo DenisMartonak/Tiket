@@ -21,7 +21,7 @@ You need Node, Docker (only for local testing), the Android SDK, and a JDK (vers
    ```bash
    npx supabase login
    npx supabase link --project-ref YOUR-PROJECT
-   npx supabase db push
+   npx supabase db push --remote
    npx supabase functions deploy sync
    npx supabase secrets set --env-file supabase/functions/.env
    ```
@@ -35,8 +35,8 @@ You need Node, Docker (only for local testing), the Android SDK, and a JDK (vers
    select vault.create_secret('https://YOUR-PROJECT.supabase.co/functions/v1/sync', 'sync_url');
    select vault.create_secret('YOUR-CRON-SECRET', 'cron_secret');
    ```
-5. Set the Monday on which round 1 starts. It must be today or earlier, and must not change once
-   people are playing:
+5. Set the Monday on which round 1 starts. Until then a practice round runs: everything works, but
+   nothing is added to the score. Do not change the date once round 1 has started:
 
    ```sql
    update settings set value = '2026-12-07' where key = 'round_anchor';

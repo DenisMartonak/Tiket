@@ -19,7 +19,7 @@ const config: ExpoConfig = {
     versionCode: 1,
     adaptiveIcon: { backgroundColor: '#1B4FA8', foregroundImage: './assets/adaptive-icon.png' },
     // The picture picker needs none of these.
-    blockedPermissions: ['android.permission.CAMERA', 'android.permission.RECORD_AUDIO', 'android.permission.READ_EXTERNAL_STORAGE', 'android.permission.WRITE_EXTERNAL_STORAGE'],
+    blockedPermissions: ['android.permission.SYSTEM_ALERT_WINDOW', 'android.permission.CAMERA', 'android.permission.RECORD_AUDIO', 'android.permission.READ_EXTERNAL_STORAGE', 'android.permission.WRITE_EXTERNAL_STORAGE'],
     ...(existsSync(join(__dirname, firebase)) ? { googleServicesFile: firebase } : {}),
   },
   web: { bundler: 'metro', output: 'single' },
