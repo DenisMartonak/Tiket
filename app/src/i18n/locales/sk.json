@@ -165,5 +165,18 @@
     "dark": "Tmavý",
     "later": "Zmeniť to môžeš kedykoľvek v profile.",
     "continue": "Pokračovať"
+  },
+  "update": {
+    "title": "Nová verzia {{version}}",
+    "text": "Máš verziu {{version}}. Účet aj tikety ti zostanú.",
+    "install": "Aktualizovať",
+    "later": "Teraz nie",
+    "permission": "Android sa najprv potrebuje uistiť, že Tiket smie inštalovať aktualizácie. Povoľ to v nastaveniach a vráť sa sem.",
+    "downloading": "Sťahuje sa: {{percent}} %",
+    "ready": "Aktualizácia je stiahnutá. Potvrď inštaláciu.",
+    "badFile": "Aktualizáciu sa nepodarilo overiť, preto sa nenainštalovala.",
+    "check": "Skontrolovať aktualizácie",
+    "version": "Verzia {{version}}",
+    "latest": "Máš najnovšiu verziu."
   }
 }

@@ -1,0 +1,121 @@
+# Builds the APK and publishes it as a GitHub release, where the app looks for updates.
+#
+#   git tag vX.Y.Z && git push origin vX.Y.Z   build, check, publish
+#   Actions > Release > Run workflow           build and check only
+#
+# The tag must equal the version in app/app.config.ts. Secrets (see README.md):
+# TIKET_KEYSTORE_BASE64 and TIKET_KEYSTORE_PASSWORD.
+name: Release
+
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+env:
+  # Both are public by design: they are inside every APK. The database decides what they allow.
+  EXPO_PUBLIC_SUPABASE_URL: https://zxjjfbpswlfavrymbbew.supabase.co
+  EXPO_PUBLIC_SUPABASE_KEY: sb_publishable_3ue5qZ1y6eruNVju81wugQ_EvXtiNSU
+  # Phones accept an update only if it is signed with this certificate.
+  CERTIFICATE: 880ffe84138d68a9918de0228b19fbf1cc49b19e2631eb0da3fec8c48c67eac5
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    outputs:
+      version: ${{ steps.version.outputs.version }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 26
+          cache: npm
+          cache-dependency-path: '**/package-lock.json'
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+
+      - run: npm ci
+      - run: npm ci
+        working-directory: app
+
+      - name: Check the version
+        id: version
+        working-directory: app
+        run: |
+          version="$(npx expo config --json | jq -r .version)"
+          [[ "$version" =~ ^[0-9]+\.[0-9]{1,2}\.[0-9]{1,2}$ ]] || { echo "::error::Unusable version '$version'"; exit 1; }
+          if [[ "$GITHUB_REF_TYPE" == tag && "$GITHUB_REF_NAME" != "v$version" ]]; then
+            echo "::error::The tag is $GITHUB_REF_NAME, but app/app.config.ts says $version."
+            exit 1
+          fi
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+
+      - name: Test
+        run: |
+          # The tests that need a local database run on the developer's computer.
+          npx vitest run feeds job budget push
+          cd app && npx tsc --noEmit && npm test
+
+      - name: Build and sign
+        env:
+          KEYSTORE: ${{ secrets.TIKET_KEYSTORE_BASE64 }}
+          PASSWORD: ${{ secrets.TIKET_KEYSTORE_PASSWORD }}
+          BETTING_GAME_HOME: ${{ runner.temp }}/signing
+        run: |
+          [[ -n "$KEYSTORE" && -n "$PASSWORD" ]] || { echo "::error::The signing secrets are missing. See README.md."; exit 1; }
+          (umask 077; mkdir -p "$BETTING_GAME_HOME"
+           base64 -d <<< "$KEYSTORE" > "$BETTING_GAME_HOME/release.keystore"
+           printf '%s' "$PASSWORD" > "$BETTING_GAME_HOME/release.password")
+          printf 'EXPO_PUBLIC_SUPABASE_URL=%s\nEXPO_PUBLIC_SUPABASE_KEY=%s\n' "$EXPO_PUBLIC_SUPABASE_URL" "$EXPO_PUBLIC_SUPABASE_KEY" > app/.env
+          BETTING_GAME_JDK="$JAVA_HOME" scripts/build-apk.sh
+
+      - name: Delete the signing key
+        if: always()
+        run: rm -rf "$RUNNER_TEMP/signing"
+
+      - name: Check the signature
+        run: |
+          tools="$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)"
+          "$tools/apksigner" verify --print-certs dist/betting-game.apk | grep -i "SHA-256 digest: $CERTIFICATE" \
+            || { echo "::error::Signed with another key. Phones would refuse this update."; exit 1; }
+
+      - name: Name the files
+        run: |
+          mkdir release
+          mv dist/betting-game.apk "release/tiket-${{ steps.version.outputs.version }}.apk"
+          cd release && sha256sum *.apk | tee SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        with:
+          name: release
+          path: release/
+          if-no-files-found: error
+
+  publish:
+    needs: build
+    if: github.ref_type == 'tag' && github.event_name == 'push'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: release
+          path: release
+      - name: Publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ needs.build.outputs.version }}
+        run: |
+          # All files are there before anybody can see the release.
+          gh release create "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" --verify-tag --title "Tiket $VERSION" --generate-notes release/*

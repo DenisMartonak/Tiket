@@ -1,0 +1,4 @@
+{
+  "platforms": ["android"],
+  "android": { "modules": ["sk.tiket.updater.UpdaterModule"] }
+}

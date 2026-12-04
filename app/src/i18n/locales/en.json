@@ -159,5 +159,18 @@
     "dark": "Dark",
     "later": "You can change this any time in your profile.",
     "continue": "Continue"
+  },
+  "update": {
+    "title": "New version {{version}}",
+    "text": "You have version {{version}}. Your account and bets stay as they are.",
+    "install": "Update",
+    "later": "Not now",
+    "permission": "Android first needs to know that Tiket may install updates. Allow it in the settings and come back here.",
+    "downloading": "Downloading: {{percent}}%",
+    "ready": "The update is downloaded. Confirm the installation.",
+    "badFile": "The update could not be verified, so it was not installed.",
+    "check": "Check for updates",
+    "version": "Version {{version}}",
+    "latest": "You have the latest version."
   }
 }

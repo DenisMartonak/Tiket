@@ -234,6 +234,14 @@ Four tabs: Matches, My bets, Leaderboard, Profile. Sign-in and registration come
 - The owner creates the free Supabase and Firebase projects.
 - The owner's computer has Node 26, JDK 21 and 25, and Android SDK platforms 35 to 37.
 
+## Updates
+
+Added by the owner on 2026-12-04, modelled on their other app, Songie. The app looks at the
+latest GitHub release at startup (at most every 12 hours) and on request in Profile. It
+downloads the APK, checks the published checksum, the package, the version and the signing
+certificate, and opens Android's installer, which always asks the user. "Not now" asks again
+after 12 hours. **[call]** Releases are built by GitHub Actions from a version tag.
+
 ## Push notifications
 
 Skipped for launch at the owner's request (2026-12-04). The code stays, but a build without

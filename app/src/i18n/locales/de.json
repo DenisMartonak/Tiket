@@ -159,5 +159,18 @@
     "dark": "Dunkel",
     "later": "Das kannst du jederzeit im Profil ändern.",
     "continue": "Weiter"
+  },
+  "update": {
+    "title": "Neue Version {{version}}",
+    "text": "Du hast Version {{version}}. Konto und Wetten bleiben erhalten.",
+    "install": "Aktualisieren",
+    "later": "Nicht jetzt",
+    "permission": "Android muss zuerst wissen, dass Tiket Updates installieren darf. Erlaube es in den Einstellungen und komm zurück.",
+    "downloading": "Wird geladen: {{percent}} %",
+    "ready": "Das Update ist geladen. Bestätige die Installation.",
+    "badFile": "Das Update konnte nicht überprüft werden und wurde nicht installiert.",
+    "check": "Nach Updates suchen",
+    "version": "Version {{version}}",
+    "latest": "Du hast die neueste Version."
   }
 }

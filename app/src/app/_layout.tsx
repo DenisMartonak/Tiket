@@ -11,6 +11,7 @@ import { useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { AppState, Platform } from 'react-native'
 import { FirstStart } from '@/components/FirstStart'
+import { UpdatePrompt } from '@/components/UpdatePrompt'
 import { loadLanguage } from '@/i18n'
 import { refreshPoints } from '@/lib/api'
 import { loadAppearance, useAppearance, useScheme } from '@/lib/appearance'
@@ -18,6 +19,7 @@ import { syncPushToken, ticketFromResponse } from '@/lib/push'
 import { queryClient } from '@/lib/query'
 import { startSession, useSession } from '@/lib/session'
 import { supabase } from '@/lib/supabase'
+import { checkAtStartup } from '@/lib/update'
 import { fonts, useColors } from '@/theme'
 
 void SplashScreen.preventAutoHideAsync()
@@ -65,6 +67,10 @@ export default function RootLayout() {
     if (native && ready && userId) void syncPushToken()
   }, [ready, userId, i18n.language])
 
+  useEffect(() => {
+    if (ready && asked) void checkAtStartup()
+  }, [ready, asked])
+
   // Behind the screens: seen while the keyboard opens or a screen slides in.
   useEffect(() => {
     if (native) void SystemUI.setBackgroundColorAsync(colors.ice)
@@ -76,6 +82,7 @@ export default function RootLayout() {
   return (
     <QueryClientProvider client={queryClient}>
       {statusBar}
+      <UpdatePrompt />
       {native && <NotificationTaps signedIn={!!userId} />}
       <Stack
         screenOptions={{

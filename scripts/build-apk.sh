@@ -30,6 +30,7 @@ esac
 
 # Every update must be signed with the same key, or phones refuse to install it.
 if [ ! -f "$keystore" ]; then
+  [ -z "${CI:-}" ] || { echo "No signing key in $home." >&2; exit 1; }
   mkdir -p "$home"
   (umask 077; openssl rand -hex 24 > "$password")
   "$JAVA_HOME/bin/keytool" -genkeypair -keystore "$keystore" -storetype PKCS12 -alias release -keyalg RSA -keysize 4096 \

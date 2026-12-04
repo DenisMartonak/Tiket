@@ -15,6 +15,7 @@ import { setAppearance } from '@/lib/appearance'
 import { errorKey } from '@/lib/errors'
 import { disablePush, enablePush, pushAvailable, type PushOutcome, pushState } from '@/lib/push'
 import { signOut, useSession } from '@/lib/session'
+import { appVersion, canUpdate, checkNow } from '@/lib/update'
 import { validName } from '@/lib/validation'
 import { space, TOUCH, useColors } from '@/theme'
 
@@ -78,9 +79,33 @@ export default function Profile() {
         <Txt kind="heading">{t('theme.title')}</Txt>
         <ThemePicker onChange={(choice) => void setAppearance(choice)} />
       </View>
+      {canUpdate && <Version />}
       {leaveError ? <Txt color={colors.lost} accessibilityRole="alert">{t(errorKey(leaveError))}</Txt> : null}
       <Button kind="danger" label={t('profile.signOut')} onPress={leave} busy={leaving} />
     </ScrollView>
+  )
+}
+
+function Version() {
+  const { t } = useTranslation()
+  const colors = useColors()
+  const [busy, setBusy] = useState(false)
+  const [answer, setAnswer] = useState<'available' | 'latest' | 'failed' | null>(null)
+
+  async function check() {
+    setBusy(true)
+    setAnswer(null)
+    setAnswer(await checkNow())
+    setBusy(false)
+  }
+
+  return (
+    <View>
+      <Txt color={colors.mute}>{t('update.version', { version: appVersion })}</Txt>
+      <Button kind="plain" label={t('update.check')} onPress={check} busy={busy} style={styles.link} />
+      {answer === 'latest' && <Txt kind="small">{t('update.latest')}</Txt>}
+      {answer === 'failed' && <Txt kind="small" color={colors.lost}>{t('errors.network')}</Txt>}
+    </View>
   )
 }
 

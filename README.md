@@ -69,7 +69,32 @@ from that source.
 **Back up `release.keystore` and `release.password`** from `~/.local/share/betting-game/`. Without
 them you cannot update the app, and everybody would have to uninstall it first.
 
-For an update, raise `version` and `versionCode` in `app/app.config.ts` and build again.
+### 4. Releases and automatic updates
+
+The app looks at this repository's latest release when it starts (at most every 12 hours) and from
+**Profile, Check for updates**. It downloads a newer APK, checks its checksum and signature, and
+opens Android's installer. The repository must be public for this.
+
+**Once:** in the GitHub repository open **Settings, Secrets and variables, Actions** and add two
+repository secrets:
+
+| Secret | Value |
+| --- | --- |
+| `TIKET_KEYSTORE_BASE64` | the output of `base64 -w0 ~/.local/share/betting-game/release.keystore` |
+| `TIKET_KEYSTORE_PASSWORD` | the content of `~/.local/share/betting-game/release.password` |
+
+**For every release:**
+
+1. Raise `version` in `app/app.config.ts`, for example to `1.2.1`. Each part must stay below 100.
+2. Commit and push, then push a tag with the same number:
+
+   ```bash
+   git tag v1.2.1 && git push origin v1.2.1
+   ```
+
+GitHub builds, tests and publishes it in about half an hour. If the release needs database changes,
+run `npx supabase db push --remote` first, and keep the database working with the older app, because
+not everybody updates at once.
 
 ## Running the game
 

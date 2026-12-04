@@ -159,5 +159,18 @@
     "dark": "Sötét",
     "later": "Ezt bármikor módosíthatod a profilodban.",
     "continue": "Tovább"
+  },
+  "update": {
+    "title": "Új verzió: {{version}}",
+    "text": "A te verziód: {{version}}. A fiókod és a fogadásaid megmaradnak.",
+    "install": "Frissítés",
+    "later": "Most nem",
+    "permission": "Az Androidnak előbb engedélyezned kell, hogy a Tiket frissítéseket telepítsen. Engedélyezd a beállításokban, majd gyere vissza.",
+    "downloading": "Letöltés: {{percent}}%",
+    "ready": "A frissítés letöltve. Erősítsd meg a telepítést.",
+    "badFile": "A frissítést nem sikerült ellenőrizni, ezért nem települt.",
+    "check": "Frissítések keresése",
+    "version": "Verzió: {{version}}",
+    "latest": "A legújabb verziód van."
   }
 }
