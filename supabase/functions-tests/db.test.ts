@@ -18,7 +18,7 @@ test('the whole path on the real database: odds, names, bet, result, payout', as
   const startsAt = new Date(Date.now() + 3_600_000).toISOString()
   const teams = { home: { id: 900_000_001, name: 'Slovan' }, away: { id: 900_000_002, name: 'Košice' } }
   const feed: Feed = {
-    odds: async (sport) => sport === 'hockey'
+    odds: async (leagues) => leagues.some((l) => l.id === 236)
       ? [{ matchId: id, leagueId: 236, homeTeamId: teams.home.id, awayTeamId: teams.away.id, startsAt, odds: { home: 1.87, draw: 4, away: 3 } }]
       : [],
     fixtures: async () => [{ matchId: id, leagueId: 236, startsAt, status: 'scheduled', ...teams }],
@@ -35,7 +35,7 @@ test('the whole path on the real database: odds, names, bet, result, payout', as
   const bet = await user.client.rpc('place_bet', { p_ref: crypto.randomUUID(), p_stake: 100, p_selections: [{ match_id: id, pick: 'home', odds: 1.87 }] })
   expect(bet.error).toBeNull()
 
-  const later = await runJob({ ...deps, now: new Date(Date.now() + 5 * 3_600_000), db: { ...db, requestsSince: async () => [{ endpoint: 'odds:hockey', ok: true }, { endpoint: 'odds:football', ok: true }] } })
+  const later = await runJob({ ...deps, now: new Date(Date.now() + 5 * 3_600_000), db: { ...db, requestsSince: async () => [{ endpoint: 'odds:236,237,234,211,172', ok: true }, { endpoint: 'odds:17,23,8,35,7', ok: true }] } })
   expect(later.errors).toEqual([])
   const { data: ticket } = await user.client.from('tickets').select('status, payout, ticket_selections(result)').single()
   expect(ticket).toEqual({ status: 'won', payout: 187, ticket_selections: [{ result: 'won' }] })
