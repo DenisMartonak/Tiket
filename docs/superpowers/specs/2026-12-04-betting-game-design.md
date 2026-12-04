@@ -109,17 +109,18 @@ as a query parameter):
   The price is at `outcomes.<id>.players["0"].price`.
 - Odds rows carry participant IDs but no team names. `fixtures?tournamentId=&from=&to=`
   includes names and status (2 Finished, 3 Cancelled) but no scores.
-- `scores?fixtureId=` returns one match. Hockey has periods `p1`, `p2`, `p3`, `result`
-  and `fulltime`. Regulation score is `p1 + p2 + p3`.
+- `scores?fixtureId=` returns one match with a score per period. `fulltime` is the
+  regulation score in both sports and appears only once regulation is over. Checked on a
+  football match, a hockey overtime win (`fulltime` 4-4, `result` 4-5), a shootout win
+  (`fulltime` 2-2, `result` 3-2) and a live match (no `fulltime`).
 - `settlements` returned HTTP 500 in the one attempt. Do not depend on it.
 - Hockey odds were available only for that evening and night. Serie A went 10 days out.
 - The NHL's own feed, `https://api-web.nhle.com/v1/score/YYYY-MM-DD`, is free, needs no
   key, and gives the score and `gameOutcome.lastPeriodType` (`REG` or not). It is
   undocumented and may change.
 
-Not verified: football `scores` format, overtime period names, how the 250 requests a
-month are counted and when they reset, and at what hour hockey odds first appear.
-Check these first when building.
+Not verified: how the 250 requests a month are counted and when they reset, and at what
+hour hockey odds first appear.
 
 ## Approaches considered
 

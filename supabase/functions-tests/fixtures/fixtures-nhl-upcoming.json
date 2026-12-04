@@ -1,0 +1,40 @@
+[
+  {
+    "fixtureId": "id1500023472909762",
+    "participant1Id": 3703,
+    "participant2Id": 3696,
+    "sportId": 15,
+    "tournamentId": 234,
+    "seasonId": 142266,
+    "statusId": 0,
+    "hasOdds": true,
+    "startTime": "2026-12-05T00:00:00.000Z",
+    "trueStartTime": null,
+    "trueEndTime": null,
+    "updatedAt": "2026-12-03T16:26:42.989Z",
+    "externalProviders": {
+      "betradarId": 72909762,
+      "mollybetId": "2026-12-05,29058,29086",
+      "opticoddsId": "20261204592886D1",
+      "lsportsId": 21124967,
+      "txoddsId": null,
+      "sofascoreId": 16550899,
+      "betgeniusId": 14173795,
+      "flashscoreId": "E7XzCXZ1",
+      "pinnacleId": 1641277224,
+      "oddinId": null
+    },
+    "statusName": "Pre-Game",
+    "participant1Name": "New York Islanders",
+    "participant1ShortName": "New York Islanders",
+    "participant1Abbr": "NYI",
+    "participant2Name": "San Jose Sharks",
+    "participant2ShortName": "San Jose Sharks",
+    "participant2Abbr": "SJ",
+    "sportName": "Ice Hockey",
+    "tournamentSlug": "nhl",
+    "categorySlug": "usa",
+    "categoryName": "USA",
+    "tournamentName": "NHL"
+  }
+]

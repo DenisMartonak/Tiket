@@ -1,0 +1,233 @@
+{
+  "games": [
+    {
+      "gameState": "OFF",
+      "startTimeUTC": "2026-12-04T00:00:00Z",
+      "homeTeam": {
+        "name": {
+          "default": "Maple Leafs"
+        },
+        "score": 1
+      },
+      "awayTeam": {
+        "name": {
+          "default": "Panthers"
+        },
+        "score": 2
+      },
+      "gameOutcome": {
+        "lastPeriodType": "REG"
+      }
+    },
+    {
+      "gameState": "OFF",
+      "startTimeUTC": "2026-12-04T00:00:00Z",
+      "homeTeam": {
+        "name": {
+          "default": "Senators",
+          "fr": "Sénateurs"
+        },
+        "score": 1
+      },
+      "awayTeam": {
+        "name": {
+          "default": "Devils"
+        },
+        "score": 5
+      },
+      "gameOutcome": {
+        "lastPeriodType": "REG"
+      }
+    },
+    {
+      "gameState": "OFF",
+      "startTimeUTC": "2026-12-04T00:00:00Z",
+      "homeTeam": {
+        "name": {
+          "default": "Red Wings"
+        },
+        "score": 0
+      },
+      "awayTeam": {
+        "name": {
+          "default": "Avalanche"
+        },
+        "score": 4
+      },
+      "gameOutcome": {
+        "lastPeriodType": "REG"
+      }
+    },
+    {
+      "gameState": "OFF",
+      "startTimeUTC": "2026-12-04T00:00:00Z",
+      "homeTeam": {
+        "name": {
+          "default": "Rangers"
+        },
+        "score": 10
+      },
+      "awayTeam": {
+        "name": {
+          "default": "Sharks"
+        },
+        "score": 3
+      },
+      "gameOutcome": {
+        "lastPeriodType": "REG"
+      }
+    },
+    {
+      "gameState": "OFF",
+      "startTimeUTC": "2026-12-04T00:00:00Z",
+      "homeTeam": {
+        "name": {
+          "default": "Hurricanes"
+        },
+        "score": 2
+      },
+      "awayTeam": {
+        "name": {
+          "default": "Blue Jackets"
+        },
+        "score": 3
+      },
+      "gameOutcome": {
+        "lastPeriodType": "REG"
+      }
+    },
+    {
+      "gameState": "OFF",
+      "startTimeUTC": "2026-12-04T00:30:00Z",
+      "homeTeam": {
+        "name": {
+          "default": "Flyers"
+        },
+        "score": 2
+      },
+      "awayTeam": {
+        "name": {
+          "default": "Islanders"
+        },
+        "score": 3
+      },
+      "gameOutcome": {
+        "lastPeriodType": "REG"
+      }
+    },
+    {
+      "gameState": "OFF",
+      "startTimeUTC": "2026-12-04T01:00:00Z",
+      "homeTeam": {
+        "name": {
+          "default": "Predators"
+        },
+        "score": 6
+      },
+      "awayTeam": {
+        "name": {
+          "default": "Blackhawks"
+        },
+        "score": 0
+      },
+      "gameOutcome": {
+        "lastPeriodType": "REG"
+      }
+    },
+    {
+      "gameState": "OFF",
+      "startTimeUTC": "2026-12-04T01:00:00Z",
+      "homeTeam": {
+        "name": {
+          "default": "Flames"
+        },
+        "score": 0
+      },
+      "awayTeam": {
+        "name": {
+          "default": "Sabres"
+        },
+        "score": 4
+      },
+      "gameOutcome": {
+        "lastPeriodType": "REG"
+      }
+    },
+    {
+      "gameState": "OFF",
+      "startTimeUTC": "2026-12-04T01:00:00Z",
+      "homeTeam": {
+        "name": {
+          "default": "Oilers"
+        },
+        "score": 4
+      },
+      "awayTeam": {
+        "name": {
+          "default": "Capitals"
+        },
+        "score": 2
+      },
+      "gameOutcome": {
+        "lastPeriodType": "REG"
+      }
+    },
+    {
+      "gameState": "OFF",
+      "startTimeUTC": "2026-12-04T03:00:00Z",
+      "homeTeam": {
+        "name": {
+          "default": "Kraken"
+        },
+        "score": 4
+      },
+      "awayTeam": {
+        "name": {
+          "default": "Stars"
+        },
+        "score": 3
+      },
+      "gameOutcome": {
+        "lastPeriodType": "REG"
+      }
+    },
+    {
+      "gameState": "OFF",
+      "startTimeUTC": "2026-12-04T03:00:00Z",
+      "homeTeam": {
+        "name": {
+          "default": "Golden Knights"
+        },
+        "score": 6
+      },
+      "awayTeam": {
+        "name": {
+          "default": "Mammoth"
+        },
+        "score": 1
+      },
+      "gameOutcome": {
+        "lastPeriodType": "REG"
+      }
+    },
+    {
+      "gameState": "OFF",
+      "startTimeUTC": "2026-12-04T03:00:00Z",
+      "homeTeam": {
+        "name": {
+          "default": "Kings"
+        },
+        "score": 3
+      },
+      "awayTeam": {
+        "name": {
+          "default": "Wild"
+        },
+        "score": 5
+      },
+      "gameOutcome": {
+        "lastPeriodType": "REG"
+      }
+    }
+  ]
+}
