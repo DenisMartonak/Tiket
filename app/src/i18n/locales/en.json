@@ -47,7 +47,11 @@
     "sk_football": "Slovak Superliga",
     "cz_football": "Czech First League",
     "at_football": "Austrian Bundesliga",
-    "it_football": "Serie A"
+    "it_football": "Serie A",
+    "en_football": "Premier League",
+    "es_football": "LaLiga",
+    "de_football": "Bundesliga",
+    "ucl": "Champions League"
   },
   "slip": {
     "title": "Bet slip",

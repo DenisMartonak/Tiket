@@ -1,4 +1,5 @@
 import AsyncStorage from '@react-native-async-storage/async-storage'
+import Constants from 'expo-constants'
 import * as Notifications from 'expo-notifications'
 import { currentLanguage, t } from '@/i18n'
 import { beforeSignOut, useSession } from './session'
@@ -9,6 +10,9 @@ export type PushOutcome = 'on' | 'denied' | 'unavailable'
 const ASKED = 'push.asked'
 const ON = 'push.on'
 const CHANNEL = 'results'
+
+/** Whether this build was made with Firebase. Without it nothing about notifications is shown. */
+export const pushAvailable = () => Constants.expoConfig?.extra?.push === true
 
 async function deviceToken(): Promise<string> {
   // Android shows notifications only in a channel, which must exist first.
@@ -62,7 +66,7 @@ export async function syncPushToken(): Promise<void> {
 
 /** Asks once, when the first bet gives a reason to. */
 export async function askAfterFirstBet() {
-  if (await AsyncStorage.getItem(ASKED)) return
+  if (!pushAvailable() || (await AsyncStorage.getItem(ASKED))) return
   await AsyncStorage.setItem(ASKED, '1')
   await enablePush()
 }

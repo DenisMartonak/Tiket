@@ -1,10 +1,12 @@
 import AsyncStorage from '@react-native-async-storage/async-storage'
+import Constants from 'expo-constants'
 import * as Notifications from 'expo-notifications'
 import { setLanguage } from '@/i18n'
-import { askAfterFirstBet, disablePush, enablePush, pushState, syncPushToken, ticketFromResponse } from '@/lib/push'
+import { askAfterFirstBet, disablePush, enablePush, pushAvailable, pushState, syncPushToken, ticketFromResponse } from '@/lib/push'
 import { useSession } from '@/lib/session'
 import { supabase } from '@/lib/supabase'
 
+jest.mock('expo-constants', () => ({ __esModule: true, default: { expoConfig: { extra: { push: true } } } }))
 jest.mock('expo-notifications', () => ({
   AndroidImportance: { HIGH: 4 },
   getPermissionsAsync: jest.fn(), requestPermissionsAsync: jest.fn(), setNotificationChannelAsync: jest.fn(async () => null),
@@ -82,4 +84,15 @@ test('the ticket to open is read from a tapped notification', () => {
   expect(ticketFromResponse(tapped({ ticketId: '../profile' }))).toBeNull()
   expect(ticketFromResponse(tapped(null))).toBeNull()
   expect(ticketFromResponse(null)).toBeNull()
+})
+
+test('a build without Firebase never asks about notifications', async () => {
+  Constants.expoConfig!.extra!.push = false
+  expect(pushAvailable()).toBe(false)
+  await askAfterFirstBet()
+  expect(N.requestPermissionsAsync).not.toHaveBeenCalled()
+  Constants.expoConfig!.extra!.push = true
+  expect(pushAvailable()).toBe(true)
+  await askAfterFirstBet()
+  expect(N.requestPermissionsAsync).toHaveBeenCalledTimes(1)
 })

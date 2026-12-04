@@ -8,11 +8,11 @@ from unnest(array['leagues','teams','matches','rounds','profiles','balances',
   'round_results','tickets','ticket_selections','settings']) t;
 
 select results_eq(
-  'select id from public.leagues order by id',
-  array[23,45,172,211,234,236,237,256],
-  'exactly the eight agreed leagues');
+  'select id from public.leagues where active order by sort',
+  array[236,237,234,211,172,17,23,8,35,7],
+  'exactly the ten agreed leagues, in the agreed order');
 
-select is((select count(*)::int from public.leagues where sport = 'hockey'), 4, 'four hockey leagues');
+select is((select count(*)::int from public.leagues where active and sport = 'hockey'), 3, 'three hockey leagues');
 
 select is((select value from public.settings where key = 'round_anchor'), '2026-12-07', 'round 1 starts on launch day');
 

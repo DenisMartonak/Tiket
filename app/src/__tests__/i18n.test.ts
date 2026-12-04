@@ -48,9 +48,10 @@ describe.each(Object.keys(files))('%s', (lang) => {
 
 test('every league and every server error has a text', () => {
   const sql = (name: string) => readFileSync(join(__dirname, '../../../supabase/migrations', name), 'utf8')
-  const leagues = [...sql('20261204000100_schema.sql').matchAll(/\(\d+,\s+'\w+',\s+'(\w+)'/g)].map((m) => m[1])
-  expect(leagues).toHaveLength(8)
-  expect(Object.keys(en.leagues)).toEqual(expect.arrayContaining(leagues))
+  const leagues = ['20261204000100_schema.sql', '20261204001000_leagues.sql']
+    .flatMap((file) => [...sql(file).matchAll(/\(\d+,\s+'\w+',\s+'(\w+)'/g)].map((m) => m[1]))
+  expect(leagues).toHaveLength(12) // two of them switched off, but old tickets may still name them
+  expect(Object.keys(en.leagues).sort()).toEqual([...leagues].sort())
   const codes = [...sql('20261204000300_betting.sql').matchAll(/raise exception '(\w+)'/g)].map((m) => m[1])
   expect(new Set(codes).size).toBe(11)
   expect(Object.keys(en.errors)).toEqual(expect.arrayContaining(codes))

@@ -47,7 +47,11 @@
     "sk_football": "Slowakische Liga",
     "cz_football": "Tschechische Liga",
     "at_football": "Österreichische Bundesliga",
-    "it_football": "Serie A"
+    "it_football": "Serie A",
+    "en_football": "Premier League",
+    "es_football": "LaLiga",
+    "de_football": "Bundesliga",
+    "ucl": "Champions League"
   },
   "slip": {
     "title": "Wettschein",

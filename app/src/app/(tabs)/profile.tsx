@@ -11,7 +11,7 @@ import { StateMessage } from '@/components/StateMessage'
 import { Txt } from '@/components/Txt'
 import { useLeaderboard, useUpdateName, useUploadAvatar } from '@/lib/api'
 import { errorKey } from '@/lib/errors'
-import { disablePush, enablePush, type PushOutcome, pushState } from '@/lib/push'
+import { disablePush, enablePush, pushAvailable, type PushOutcome, pushState } from '@/lib/push'
 import { signOut, useSession } from '@/lib/session'
 import { validName } from '@/lib/validation'
 import { colors, space, TOUCH } from '@/theme'
@@ -66,7 +66,7 @@ export default function Profile() {
       )}
       <Scores row={me} />
       <PlayerDetails id={userId} withTickets={false} />
-      <NotificationSwitch />
+      {pushAvailable() && <NotificationSwitch />}
       <View style={styles.section}>
         <Txt kind="heading">{t('profile.language')}</Txt>
         <LanguagePicker />

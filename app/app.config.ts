@@ -4,24 +4,26 @@ import { join } from 'path'
 
 // Notifications need this file from Firebase. Without it the app still builds and works.
 const firebase = './google-services.json'
+const push = existsSync(join(__dirname, firebase))
 
 const config: ExpoConfig = {
   name: 'Tiket',
   slug: 'betting-game',
   scheme: 'tiket',
-  version: '1.0.0',
+  version: '1.0.1',
   orientation: 'portrait',
   icon: './assets/icon.png',
   userInterfaceStyle: 'light',
   backgroundColor: '#EAF1F6',
   android: {
     package: 'sk.tiket.bettinggame',
-    versionCode: 1,
+    versionCode: 2,
     adaptiveIcon: { backgroundColor: '#1B4FA8', foregroundImage: './assets/adaptive-icon.png' },
     // The picture picker needs none of these.
     blockedPermissions: ['android.permission.SYSTEM_ALERT_WINDOW', 'android.permission.CAMERA', 'android.permission.RECORD_AUDIO', 'android.permission.READ_EXTERNAL_STORAGE', 'android.permission.WRITE_EXTERNAL_STORAGE'],
-    ...(existsSync(join(__dirname, firebase)) ? { googleServicesFile: firebase } : {}),
+    ...(push ? { googleServicesFile: firebase } : {}),
   },
+  extra: { push },
   web: { bundler: 'metro', output: 'single' },
   plugins: [
     'expo-router',

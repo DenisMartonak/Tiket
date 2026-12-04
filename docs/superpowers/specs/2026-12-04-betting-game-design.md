@@ -22,8 +22,7 @@ The owner is building it for a friend.
 
 ## Non-goals (v1)
 
-- FIFA / national-team football. Deferred: the owner will ask their friend what is
-  wanted. Adding a league must only need a new row in the leagues table.
+- FIFA / national-team football. Not in the friend's final list of leagues. Adding a league must only need a new row in the leagues table.
 - Real money, prizes, live (in-play) betting, other markets (over/under, exact score).
 - iOS, Play Store, chat. **[call]**
 - Notifications about anything other than a ticket's outcome. **[call]**
@@ -49,6 +48,9 @@ The owner is building it for a friend.
   so late winnings go to the old round.
 - Someone who registers mid-round gets the full 1000 for that round. **[call]**
 
+- Before round 1 (7 December 2026) a practice round runs. It adds nothing to the score, and
+  its tickets, decided or not, are deleted when it ends.
+
 ### Bets
 
 - A ticket has 1 to 10 selections, each home, draw or away, at most one per match.
@@ -68,7 +70,8 @@ The owner is building it for a friend.
 
 - Hockey is settled on regulation time (60 minutes). A match that goes to overtime or
   a shootout is a draw. The bet slip and match screen say so.
-- Football is settled on the full-time result.
+- Football is settled on the full-time result, so extra time and penalties in a Champions
+  League knockout match do not count.
 - Cancelled or postponed match: a single ticket is refunded. In an accumulator that
   selection counts as odds 1.00 and the rest stand. If every selection is void, the
   stake is refunded.
@@ -87,14 +90,19 @@ The owner is building it for a friend.
 
 | Sport | League | OddsPapi tournament ID |
 |---|---|---|
-| Hockey | NHL | 234 |
+| Hockey | Slovak Extraliga (Tipsport liga) | 236 |
 | Hockey | Czech Extraliga | 237 |
-| Hockey | Slovak Extraliga | 236 |
-| Hockey | Austrian ICE Hockey League | 256 |
+| Hockey | NHL | 234 |
 | Football | Slovak Superliga | 211 |
 | Football | Czech 1. Liga | 172 |
-| Football | Austrian Bundesliga | 45 |
+| Football | English Premier League | 17 |
 | Football | Italian Serie A | 23 |
+| Football | Spanish LaLiga | 8 |
+| Football | German Bundesliga | 35 |
+| Football | UEFA Champions League | 7 |
+
+This is the list the owner's friend gave on 2026-12-04. It replaced the Austrian leagues,
+which are switched off in the database.
 
 ## Data feed: what was verified on 2026-12-04
 
@@ -220,6 +228,9 @@ Four tabs: Matches, My bets, Leaderboard, Profile. Sign-in and registration come
 - The owner's computer has Node 26, JDK 21 and 25, and Android SDK platforms 35 to 37.
 
 ## Push notifications
+
+Skipped for launch at the owner's request (2026-12-04). The code stays, but a build without
+Firebase shows nothing about notifications and never asks for permission.
 
 - Sent to the ticket's owner when it is settled: won (with the payout) or lost (with the
   stake). A fully refunded ticket also sends one, so no ticket ends silently. **[call]**

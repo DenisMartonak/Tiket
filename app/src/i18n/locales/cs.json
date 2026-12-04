@@ -43,13 +43,17 @@
   },
   "leagues": {
     "nhl": "NHL",
-    "sk_hockey": "Slovenská extraliga",
+    "sk_hockey": "Slovenská Tipsport liga",
     "cz_hockey": "Česká extraliga",
     "at_hockey": "ICE Hockey League",
     "sk_football": "Slovenská liga",
     "cz_football": "Česká liga",
     "at_football": "Rakouská Bundesliga",
-    "it_football": "Serie A"
+    "it_football": "Serie A",
+    "en_football": "Premier League",
+    "es_football": "LaLiga",
+    "de_football": "Německá Bundesliga",
+    "ucl": "Liga mistrů"
   },
   "slip": {
     "title": "Tiket",

@@ -47,7 +47,11 @@
     "sk_football": "Szlovák élvonal",
     "cz_football": "Cseh élvonal",
     "at_football": "Osztrák Bundesliga",
-    "it_football": "Serie A"
+    "it_football": "Serie A",
+    "en_football": "Premier League",
+    "es_football": "LaLiga",
+    "de_football": "Német Bundesliga",
+    "ucl": "Bajnokok Ligája"
   },
   "slip": {
     "title": "Szelvény",
