@@ -16,7 +16,7 @@ function oddsPapi(body: unknown, status = 200) {
 
 test('hockey odds use the regulation-time market', async () => {
   const { feed, urls } = oddsPapi(load('odds-hockey'))
-  const rows = await feed.odds('hockey', [234, 236])
+  const rows = await feed.odds([234, 236, 237, 256].map((id) => ({ id, sport: 'hockey' })))
   expect(rows.find((r) => r.matchId === 'id1500023672709978')).toEqual({
     matchId: 'id1500023672709978', leagueId: 236, homeTeamId: 3926, awayTeamId: 3933,
     startsAt: '2026-12-04T17:00:00.000Z', odds: { home: 1.877, draw: 4.01, away: 3.09 },
@@ -24,14 +24,23 @@ test('hockey odds use the regulation-time market', async () => {
   expect(new Set(rows.map((r) => r.leagueId))).toEqual(new Set([234, 236, 237, 256]))
   expect(urls).toHaveLength(1)
   expect(urls[0].pathname).toBe('/v4/odds-by-tournaments')
-  expect(urls[0].searchParams.get('tournamentIds')).toBe('234,236')
+  expect(urls[0].searchParams.get('tournamentIds')).toBe('234,236,237,256')
   expect(urls[0].searchParams.get('bookmaker')).toBe('pinnacle')
 })
 
 test('football odds use the full-time market, with home, draw and away in the right place', async () => {
-  const rows = await oddsPapi(load('odds-football')).feed.odds('football', [45])
+  const rows = await oddsPapi(load('odds-football')).feed.odds([{ id: 45, sport: 'football' }])
   const row = rows.find((r) => r.matchId === 'id1000004572345614')!
   expect(row.odds).toEqual({ home: 4.44, draw: 4.21, away: 1.751 })
+})
+
+test('one request may mix sports, and leagues that were not asked for are ignored', async () => {
+  const { feed, urls } = oddsPapi([...load('odds-hockey'), ...load('odds-football')])
+  const rows = await feed.odds([{ id: 236, sport: 'hockey' }, { id: 45, sport: 'football' }])
+  expect(new Set(rows.map((r) => r.leagueId))).toEqual(new Set([236, 45]))
+  expect(rows.find((r) => r.matchId === 'id1500023672709978')!.odds).toEqual({ home: 1.877, draw: 4.01, away: 3.09 })
+  expect(rows.find((r) => r.matchId === 'id1000004572345614')!.odds).toEqual({ home: 4.44, draw: 4.21, away: 1.751 })
+  expect(urls).toHaveLength(1)
 })
 
 test('unusable rows are dropped without losing the others', async () => {
@@ -53,7 +62,7 @@ test('unusable rows are dropped without losing the others', async () => {
     broken((r) => delete r.startTime),
     null,
     good,
-  ]).feed.odds('football', [45])
+  ]).feed.odds([{ id: 23, sport: 'football' }])
   expect(rows.map((r) => r.matchId)).toEqual([good.fixtureId])
 })
 
@@ -89,7 +98,7 @@ test('errors never contain the API key', async () => {
     oddsPapi({ not: 'a list' }).feed,
   ]
   for (const feed of failures) {
-    const error = await feed.odds('hockey', [1]).then(() => null, (e: Error) => e)
+    const error = await feed.odds([{ id: 1, sport: 'hockey' }]).then(() => null, (e: Error) => e)
     expect(error).toBeInstanceOf(Error)
     expect(`${error!.message} ${error!.stack} ${error!.cause}`).not.toContain('SECRET-KEY')
   }

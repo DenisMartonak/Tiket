@@ -40,13 +40,19 @@ export function createOddsPapi({ apiKey, fetchFn = fetch }: Options): Feed {
   }
 
   return {
-    async odds(sport, leagueIds) {
+    async odds(leagues) {
       const rows = await getList('odds-by-tournaments', {
         bookmaker: BOOKMAKER,
-        tournamentIds: leagueIds.join(','),
+        tournamentIds: leagues.map((l) => l.id).join(','),
         oddsFormat: 'decimal',
       })
-      return rows.map((row) => parseOdds(sport, row)).filter((row) => row !== null)
+      const sports = new Map(leagues.map((l) => [l.id, l.sport]))
+      return rows
+        .map((row) => {
+          const sport = sports.get(row?.tournamentId)
+          return sport ? parseOdds(sport, row) : null
+        })
+        .filter((row) => row !== null)
     },
 
     async fixtures(leagueId, from, to) {

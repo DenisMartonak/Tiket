@@ -101,7 +101,7 @@ select * from feed_usage();
 
 **Remove a league:** `update leagues set active = false where code = 'the_code';` Its matches disappear within 36 hours.
 
-**Add a league:** find its tournament ID in OddsPapi and add a row. Its name must also be added
+**Add a league:** ten fit into the free requests, so switch one off first. Find its tournament ID in OddsPapi and add a row. Its name must also be added
 under `leagues` in each file of `app/src/i18n/locales/`, followed by a new APK.
 
 ```sql

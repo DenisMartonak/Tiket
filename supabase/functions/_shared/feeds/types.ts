@@ -1,5 +1,10 @@
 export type Sport = 'hockey' | 'football'
 
+export interface League {
+  id: number
+  sport: Sport
+}
+
 export interface OddsRow {
   matchId: string
   leagueId: number
@@ -21,9 +26,13 @@ export interface FixtureRow {
 /** Scores are always regulation time. */
 export type ResultAnswer = { kind: 'final'; home: number; away: number } | { kind: 'not_finished' }
 
+/** The provider refuses more leagues than this in one odds request. */
+export const MAX_LEAGUES = 5
+
 /** Each method call is exactly one request. Replace this to change provider. */
 export interface Feed {
-  odds(sport: Sport, leagueIds: number[]): Promise<OddsRow[]>
+  /** At most MAX_LEAGUES leagues, of any sport. */
+  odds(leagues: League[]): Promise<OddsRow[]>
   fixtures(leagueId: number, from: string, to: string): Promise<FixtureRow[]>
   result(sport: Sport, matchId: string): Promise<ResultAnswer>
 }

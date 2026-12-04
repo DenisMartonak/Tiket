@@ -1,6 +1,6 @@
 import { canSpend, type Purpose, type Usage } from './budget.ts'
 import type { nhlResult } from './feeds/nhl.ts'
-import type { Feed, FixtureRow, OddsRow, ResultAnswer, Sport } from './feeds/types.ts'
+import { type Feed, type FixtureRow, type League, MAX_LEAGUES, type OddsRow, type ResultAnswer, type Sport } from './feeds/types.ts'
 import { type PushResult, type PushSender, pushText, type TicketStatus } from './push.ts'
 
 export interface DueMatch {
@@ -27,7 +27,7 @@ export interface JobDb {
   usage(): Promise<Usage>
   logRequest(purpose: Purpose, endpoint: string, ok: boolean): Promise<void>
   requestsSince(since: Date): Promise<{ endpoint: string; ok: boolean }[]>
-  leagues(): Promise<{ id: number; sport: Sport }[]>
+  leagues(): Promise<League[]>
   applyOdds(rows: OddsRow[]): Promise<void>
   /** Stores team names, voids cancelled matches and moves rescheduled ones. */
   applyFixtures(sport: Sport, rows: FixtureRow[]): Promise<void>
@@ -117,15 +117,15 @@ async function refreshOdds(deps: JobDeps, report: JobReport) {
   const earlier = await db.requestsSince(slot.startedAt)
   const leagues = await db.leagues()
 
-  for (const sport of ['hockey', 'football'] as const) {
-    const ids = leagues.filter((l) => l.sport === sport).map((l) => l.id)
-    const endpoint = `odds:${sport}`
+  for (let i = 0; i < leagues.length; i += MAX_LEAGUES) {
+    const group = leagues.slice(i, i + MAX_LEAGUES)
+    const endpoint = `odds:${group.map((l) => l.id).join(',')}`
     const tries = earlier.filter((r) => r.endpoint === endpoint)
-    if (ids.length === 0 || tries.some((r) => r.ok) || tries.length >= 2) continue
+    if (tries.some((r) => r.ok) || tries.length >= 2) continue
     // A retry must not eat into the reserved requests.
     const purpose = tries.length === 0 ? slot.purpose : 'odds_optional'
     try {
-      const rows = await spend(deps, purpose, endpoint, () => feed.odds(sport, ids))
+      const rows = await spend(deps, purpose, endpoint, () => feed.odds(group))
       if (rows) await db.applyOdds(rows)
     } catch (error) {
       report.errors.push(`${endpoint}: ${message(error)}`)

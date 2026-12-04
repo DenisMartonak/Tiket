@@ -161,7 +161,7 @@ NHL feed ─┴─> scheduled job ──> Supabase <──> Android app
 
 ### Request budget (250 a month)
 
-- Odds: two requests (one per sport), twice a day, about 120 a month. Suggested times
+- Odds: two requests (OddsPapi allows five leagues in each, of any sport), twice a day, about 120 a month. Suggested times
   are 08:00 and 15:30 local, before the evening hockey. **[call]**
 - Team names: cached, and refreshed only when an unknown team appears.
 - NHL results: the NHL feed, not counted.

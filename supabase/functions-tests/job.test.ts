@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, test } from 'vitest'
 import { type DueMatch, type JobDb, runJob } from '../functions/_shared/job.ts'
-import type { Feed, FixtureRow, OddsRow, ResultAnswer } from '../functions/_shared/feeds/types.ts'
+import type { Feed, FixtureRow, OddsRow, ResultAnswer, Sport } from '../functions/_shared/feeds/types.ts'
 
 const HOUR = 3_600_000
 const at = (iso: string) => new Date(iso)
@@ -16,6 +16,7 @@ let missingNames: number[]
 let attempts: { id: string; next: Date }[]
 let used: { total: number; extras: number }
 let feedBehaviour: { odds: () => OddsRow[]; fixtures: () => FixtureRow[]; result: () => ResultAnswer }
+let leagues: { id: number; sport: Sport }[]
 let nhlAnswer: () => ResultAnswer | { kind: 'not_found' }
 let pushes: string[]
 
@@ -24,7 +25,7 @@ const db: JobDb = {
   usage: async () => used,
   logRequest: async (purpose, endpoint, ok) => void log.push({ purpose, endpoint, ok, createdAt: now }),
   requestsSince: async (since) => log.filter((r) => r.createdAt >= since),
-  leagues: async () => [{ id: 234, sport: 'hockey' }, { id: 236, sport: 'hockey' }, { id: 23, sport: 'football' }],
+  leagues: async () => leagues,
   applyOdds: async (rows) => void done.push(`odds ${rows.length}`),
   applyFixtures: async (sport, rows) => void done.push(`fixtures ${sport} ${rows.map((r) => r.status).join()}`),
   leaguesMissingNames: async () => missingNames,
@@ -37,7 +38,7 @@ const db: JobDb = {
   finishPush: async (_t, _k, result) => void pushes.push(result),
 }
 const feed: Feed = {
-  odds: async (sport, ids) => (calls.push(`odds ${sport} ${ids.join()}`), feedBehaviour.odds()),
+  odds: async (group) => (calls.push(`odds ${group.map((l) => l.id).join()}`), feedBehaviour.odds()),
   fixtures: async (league) => (calls.push(`fixtures ${league}`), feedBehaviour.fixtures()),
   result: async (_s, id) => (calls.push(`result ${id}`), feedBehaviour.result()),
 }
@@ -53,21 +54,22 @@ const fixture = (over: Partial<FixtureRow> = {}): FixtureRow => ({
   home: { id: 1, name: 'H' }, away: { id: 2, name: 'A' }, ...over,
 })
 const oddsAlreadyDone = () => {
-  for (const sport of ['hockey', 'football']) log.push({ purpose: 'odds_optional', endpoint: `odds:${sport}`, ok: true, createdAt: MORNING })
+  for (const ids of ['236,237,234,211,172', '17,23,8,35,7']) log.push({ purpose: 'odds_optional', endpoint: `odds:${ids}`, ok: true, createdAt: MORNING })
 }
 
 beforeEach(() => {
   calls = []; log = []; done = []; due = []; missingNames = []; attempts = []; pushes = []
+  leagues = [236, 237, 234, 211, 172, 17, 23, 8, 35, 7].map((id, i) => ({ id, sport: i < 3 ? 'hockey' : 'football' }))
   used = { total: 0, extras: 0 }
   feedBehaviour = { odds: () => [], fixtures: () => [], result: () => ({ kind: 'not_finished' }) }
   nhlAnswer = () => ({ kind: 'not_found' })
 })
 
 describe('odds', () => {
-  test('each slot runs once, with one request per sport', async () => {
+  test('each slot runs once, with at most five leagues in a request', async () => {
     await run(MORNING)
     await run(new Date(MORNING.getTime() + HOUR))
-    expect(calls).toEqual(['odds hockey 234,236', 'odds football 23'])
+    expect(calls).toEqual(['odds 236,237,234,211,172', 'odds 17,23,8,35,7'])
     expect(log.map((r) => r.purpose)).toEqual(['odds_optional', 'odds_optional'])
     await run(AFTERNOON)
     expect(calls).toHaveLength(4)
@@ -82,7 +84,7 @@ describe('odds', () => {
     expect(report.errors.join()).toContain('down')
     await run(new Date(AFTERNOON.getTime() + 10 * 60_000))
     await run(new Date(AFTERNOON.getTime() + 20 * 60_000))
-    expect(calls.filter((c) => c.startsWith('odds hockey'))).toHaveLength(2)
+    expect(calls.filter((c) => c.startsWith('odds 236'))).toHaveLength(2)
     expect(log.map((r) => r.purpose)).toEqual(['odds_reserved', 'odds_reserved', 'odds_optional', 'odds_optional'])
     expect(log.every((r) => !r.ok)).toBe(true)
   })
