@@ -6,16 +6,19 @@ import * as Notifications from 'expo-notifications'
 import { Stack, useRouter } from 'expo-router'
 import * as SplashScreen from 'expo-splash-screen'
 import { StatusBar } from 'expo-status-bar'
+import * as SystemUI from 'expo-system-ui'
 import { useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { AppState, Platform } from 'react-native'
+import { FirstStart } from '@/components/FirstStart'
 import { loadLanguage } from '@/i18n'
 import { refreshPoints } from '@/lib/api'
+import { loadAppearance, useAppearance, useScheme } from '@/lib/appearance'
 import { syncPushToken, ticketFromResponse } from '@/lib/push'
 import { queryClient } from '@/lib/query'
 import { startSession, useSession } from '@/lib/session'
 import { supabase } from '@/lib/supabase'
-import { colors, fonts } from '@/theme'
+import { fonts, useColors } from '@/theme'
 
 void SplashScreen.preventAutoHideAsync()
 const native = Platform.OS !== 'web'
@@ -27,14 +30,17 @@ if (native) {
 }
 
 export default function RootLayout() {
+  const colors = useColors()
   const { t, i18n } = useTranslation()
   const { userId, loading } = useSession()
-  const [languageReady, setLanguageReady] = useState(false)
+  const scheme = useScheme()
+  const asked = useAppearance((s) => s.asked)
+  const [settingsReady, setSettingsReady] = useState(false)
   const [fontsReady, fontError] = useFonts({ SofiaSans_400Regular, SofiaSans_700Bold, SofiaSansExtraCondensed_700Bold })
-  const ready = languageReady && (fontsReady || !!fontError) && !loading
+  const ready = settingsReady && (fontsReady || !!fontError) && !loading
 
   useEffect(() => {
-    void loadLanguage().finally(() => setLanguageReady(true))
+    void Promise.allSettled([loadLanguage(), loadAppearance()]).then(() => setSettingsReady(true))
     return startSession()
   }, [])
 
@@ -59,10 +65,17 @@ export default function RootLayout() {
     if (native && ready && userId) void syncPushToken()
   }, [ready, userId, i18n.language])
 
+  // Behind the screens: seen while the keyboard opens or a screen slides in.
+  useEffect(() => {
+    if (native) void SystemUI.setBackgroundColorAsync(colors.ice)
+  }, [colors])
+
   if (!ready) return null
+  const statusBar = <StatusBar style={scheme === 'dark' ? 'light' : 'dark'} />
+  if (!asked) return <>{statusBar}<FirstStart /></>
   return (
     <QueryClientProvider client={queryClient}>
-      <StatusBar style="dark" />
+      {statusBar}
       {native && <NotificationTaps signedIn={!!userId} />}
       <Stack
         screenOptions={{

@@ -1,5 +1,5 @@
 import { QueryClientProvider } from '@tanstack/react-query'
-import { fireEvent, render, screen, waitFor } from '@testing-library/react-native'
+import { act, fireEvent, render, screen, waitFor } from '@testing-library/react-native'
 import SlipScreen from '@/app/slip'
 import en from '@/i18n/locales/en.json'
 import { queryClient } from '@/lib/query'
@@ -8,7 +8,8 @@ import { useSlip } from '@/lib/slip'
 import { supabase } from '@/lib/supabase'
 
 const mockReplace = jest.fn()
-jest.mock('expo-router', () => ({ useRouter: () => ({ replace: mockReplace, back: jest.fn() }), Stack: { Screen: () => null } }))
+const mockDismissTo = jest.fn()
+jest.mock('expo-router', () => ({ useRouter: () => ({ replace: mockReplace, dismissTo: mockDismissTo, back: jest.fn() }), Stack: { Screen: () => null } }))
 jest.mock('@/lib/push', () => ({ askAfterFirstBet: jest.fn() }))
 
 const rpc = jest.spyOn(supabase, 'rpc')
@@ -46,6 +47,7 @@ async function open(startsAt = '2030-01-01T00:00:00Z') {
 beforeEach(() => {
   rpc.mockReset()
   mockReplace.mockReset()
+  mockDismissTo.mockReset()
   queryClient.clear()
   balanceReads = 0
   earlierTicket = null
@@ -135,4 +137,58 @@ test('a started match blocks the slip until it is removed', async () => {
   expect(button(en.slip.place)).toBeDisabled()
   await press(`${en.slip.remove}: Slovan – Košice`)
   expect(screen.getByText(en.slip.empty)).toBeTruthy()
+})
+
+describe('editing a ticket', () => {
+  const item = { matchId: 'm1', home: 'Slovan', away: 'Košice', sport: 'hockey' as const, startsAt: '2030-01-01T00:00:00Z', pick: 'home' as const, odds: 2 }
+  async function openEdit() {
+    await open()
+    await act(async () => useSlip.getState().startEdit('old', [item], 300))
+  }
+
+  test('saves over the old ticket, whose stake can be used again', async () => {
+    await openEdit()
+    await typeStake('1300') // 1000 left and 300 on the old ticket
+    await screen.findByText(`${en.slip.max} (1,300)`)
+    reply('new')
+    await press(en.slip.save)
+    await waitFor(() => expect(mockDismissTo).toHaveBeenCalledWith('/bets'))
+    expect(rpc).toHaveBeenCalledWith('replace_ticket', { p_ticket: 'old', p_ref: expect.any(String), p_stake: 1300, p_selections: [{ match_id: 'm1', pick: 'home', odds: 2 }] })
+    expect(useSlip.getState().editing).toBeNull()
+    expect(useSlip.getState().items).toHaveLength(1) // the unfinished slip is back
+  })
+
+  test('discarding sends nothing', async () => {
+    await openEdit()
+    await press(en.slip.stopEdit)
+    expect(useSlip.getState().editing).toBeNull()
+    expect(mockDismissTo).toHaveBeenCalledWith('/bets')
+    expect(rpc).not.toHaveBeenCalled()
+  })
+
+  test('a ticket whose first match has started says so and stays open', async () => {
+    await openEdit()
+    reply(null, { message: 'ticket_locked', code: 'P0001' })
+    await press(en.slip.save)
+    expect(await screen.findByText(en.errors.ticket_locked)).toBeTruthy()
+    expect(useSlip.getState().editing).not.toBeNull()
+  })
+
+  test('a new bet with a lost reply is not mistaken for the edit', async () => {
+    await open()
+    await typeStake('100')
+    offline()
+    await press(en.slip.place)
+    await screen.findByText(en.errors.network)
+    earlierTicket = { id: 't-first' } // it did go through
+    await act(async () => useSlip.getState().startEdit('old', [item], 300))
+    reply('new')
+    await press(en.slip.save)
+    await waitFor(() => expect(mockDismissTo).toHaveBeenCalledWith('/bets'))
+    expect(rpc).toHaveBeenLastCalledWith('replace_ticket', expect.anything())
+    // Back on the unfinished slip, the first bet is found instead of placed again.
+    await press(en.slip.place)
+    await waitFor(() => expect(mockReplace).toHaveBeenCalledWith('/ticket/t-first'))
+    expect(rpc).toHaveBeenCalledTimes(2)
+  })
 })

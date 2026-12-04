@@ -1,13 +1,14 @@
 import { StyleSheet, Text, type TextProps } from 'react-native'
-import { colors, fonts } from '@/theme'
+import { fonts, useColors } from '@/theme'
 
 interface Props extends TextProps {
   kind?: 'title' | 'heading' | 'body' | 'strong' | 'small' | 'number' | 'bigNumber'
   color?: string
 }
 
-export function Txt({ kind = 'body', color = colors.ink, style, ...rest }: Props) {
-  return <Text maxFontSizeMultiplier={1.6} style={[styles[kind], { color }, style]} {...rest} />
+export function Txt({ kind = 'body', color, style, ...rest }: Props) {
+  const colors = useColors()
+  return <Text maxFontSizeMultiplier={1.6} style={[styles[kind], { color: color ?? colors.ink }, style]} {...rest} />
 }
 
 const styles = StyleSheet.create({

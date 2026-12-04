@@ -55,3 +55,27 @@ test.each([
   ['100', 100], [' 100 ', 100], ['007', 7], ['12.5', null], ['12,5', null], ['1 000', null], ['-5', null], ['0', null], ['', null],
   ['1e3', null], ['٣', null], ['99999999999999999999', null],
 ])('stake %j is %s', (text, value) => expect(parseStake(text)).toBe(value))
+
+describe('editing a placed ticket', () => {
+  const item = (id: string) => ({ matchId: id, home: 'H', away: 'A', sport: 'hockey' as const, startsAt: '2030-01-01T00:00:00Z', pick: 'home' as const, odds: 2 })
+  const ids = () => slip().items.map((i) => i.matchId)
+
+  test('an unfinished slip is put aside and comes back', () => {
+    slip().toggle(match('1'), 'home')
+    slip().setStake('50')
+    slip().startEdit('t1', [item('8')], 300)
+    expect([ids(), slip().stake, slip().editing]).toEqual([['8'], '300', { ticketId: 't1', stake: 300 }])
+    slip().startEdit('t2', [item('9')], 20) // straight to another ticket
+    expect(ids()).toEqual(['9'])
+    slip().stopEdit()
+    expect([ids(), slip().stake, slip().editing]).toEqual([['1'], '50', null])
+  })
+
+  test('clearing forgets everything, including what was put aside', () => {
+    slip().toggle(match('1'), 'home')
+    slip().startEdit('t1', [item('8')], 300)
+    slip().clear()
+    slip().stopEdit()
+    expect([ids(), slip().editing]).toEqual([[], null])
+  })
+})

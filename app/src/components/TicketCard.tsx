@@ -3,17 +3,17 @@ import { StyleSheet, View } from 'react-native'
 import { currentLanguage } from '@/i18n'
 import type { SelectionResult, Ticket, TicketStatus } from '@/lib/api'
 import { formatKickoff, formatOdds, formatPoints } from '@/lib/format'
-import { colors, space } from '@/theme'
+import { paper, space } from '@/theme'
 import { Icon, type IconName } from './Icon'
 import { SlipPaper } from './SlipPaper'
 import { Txt } from './Txt'
 
 const LOOK: Record<TicketStatus | SelectionResult, { icon: IconName; color: string }> = {
-  pending: { icon: 'pending', color: colors.ink },
-  won: { icon: 'won', color: colors.won },
-  lost: { icon: 'lost', color: colors.lost },
-  refunded: { icon: 'void', color: colors.ink },
-  void: { icon: 'void', color: colors.ink },
+  pending: { icon: 'pending', color: paper.ink },
+  won: { icon: 'won', color: paper.won },
+  lost: { icon: 'lost', color: paper.lost },
+  refunded: { icon: 'void', color: paper.ink },
+  void: { icon: 'void', color: paper.ink },
 }
 
 function Status({ status, strong }: { status: TicketStatus | SelectionResult; strong?: boolean }) {
@@ -66,7 +66,7 @@ export function TicketCard({ ticket }: { ticket: Ticket }) {
         </View>
         <View style={[styles.total, styles.right]}>
           <Txt kind="small" style={styles.rightText}>{t(pending ? 'slip.payout' : 'ticket.paidOut')}</Txt>
-          <Txt kind="number" testID="payout" color={ticket.status === 'won' ? colors.won : colors.ink}>
+          <Txt kind="number" testID="payout" color={ticket.status === 'won' ? paper.won : paper.ink}>
             {formatPoints(pending ? ticket.potential_payout : ticket.payout, lang)}
           </Txt>
         </View>
@@ -79,9 +79,9 @@ const styles = StyleSheet.create({
   grow: { flex: 1 },
   row: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', gap: space.s },
   status: { flexDirection: 'row', alignItems: 'center', gap: space.xs },
-  selection: { flexDirection: 'row', gap: space.m, borderTopWidth: 1, borderColor: colors.slipEdge, paddingTop: space.s },
+  selection: { flexDirection: 'row', gap: space.m, borderTopWidth: 1, borderColor: paper.slipEdge, paddingTop: space.s },
   right: { alignItems: 'flex-end' },
   rightText: { textAlign: 'right' },
-  totals: { flexDirection: 'row', gap: space.s, borderTopWidth: 2, borderColor: colors.ink, paddingTop: space.s },
+  totals: { flexDirection: 'row', gap: space.s, borderTopWidth: 2, borderColor: paper.ink, paddingTop: space.s },
   total: { flex: 1 },
 })

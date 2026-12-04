@@ -32,7 +32,8 @@
     "football": "Football",
     "empty": "No matches with odds right now. Hockey odds usually appear on the day of the match.",
     "oddsUpdated": "Odds from {{time}}",
-    "regulation": "Hockey counts the score after 60 minutes. Overtime means a draw."
+    "regulation": "Hockey counts the score after 60 minutes. Overtime means a draw.",
+    "allLeagues": "All leagues"
   },
   "pick": {
     "home": "Home",
@@ -64,11 +65,17 @@
     "payout": "Possible payout",
     "place": "Place bet",
     "placeNewOdds": "Place with new odds",
-    "final": "A placed bet cannot be cancelled.",
+    "final": "You can edit or cancel a bet until its first match starts.",
     "remove": "Remove from slip",
     "started": "This match has started. Remove it to continue.",
     "full": "A slip can hold up to 10 matches.",
-    "stakeInvalid": "Enter a whole number, at least 1."
+    "stakeInvalid": "Enter a whole number, at least 1.",
+    "editTitle": "Edit bet",
+    "save": "Save changes",
+    "saveNewOdds": "Save with new odds",
+    "stopEdit": "Discard changes",
+    "addMatches": "Add matches",
+    "editNote": "All picks use the current odds. Your original bet stands until you save."
   },
   "bets": {
     "pending": "Waiting for results",
@@ -87,7 +94,12 @@
     "paidOut": "Paid out",
     "placedAt": "Placed {{time}}",
     "missing": "This bet is not available.",
-    "score": "Score {{score}}"
+    "score": "Score {{score}}",
+    "edit": "Edit",
+    "cancel": "Cancel bet",
+    "cancelQuestion": "Cancel this bet? You get your whole stake back: {{points}}.",
+    "cancelYes": "Yes, cancel it",
+    "cancelNo": "Keep it"
   },
   "leaderboard": {
     "daysLeft_one": "Round ends in {{count}} day",
@@ -135,6 +147,17 @@
     "weak_password": "Choose a stronger password.",
     "email_address_invalid": "Enter a valid email address.",
     "over_request_rate_limit": "Too many attempts. Wait a few minutes.",
-    "picture_too_large": "This picture cannot be used. Choose another one."
+    "picture_too_large": "This picture cannot be used. Choose another one.",
+    "ticket_locked": "The first match on this bet has started, so it can no longer be changed or cancelled.",
+    "ticket_gone": "This bet no longer exists. Check My bets."
+  },
+  "theme": {
+    "title": "Appearance",
+    "question": "How should the app look?",
+    "system": "Same as phone",
+    "light": "Light",
+    "dark": "Dark",
+    "later": "You can change this any time in your profile.",
+    "continue": "Continue"
   }
 }

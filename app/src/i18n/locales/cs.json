@@ -34,7 +34,8 @@
     "football": "Fotbal",
     "empty": "Teď nejsou žádné zápasy s kurzy. Hokejové kurzy se obvykle objeví až v den zápasu.",
     "oddsUpdated": "Kurzy z {{time}}",
-    "regulation": "Hokej se vyhodnocuje po 60 minutách. Prodloužení znamená remízu."
+    "regulation": "Hokej se vyhodnocuje po 60 minutách. Prodloužení znamená remízu.",
+    "allLeagues": "Všechny ligy"
   },
   "pick": {
     "home": "Domácí",
@@ -68,11 +69,17 @@
     "payout": "Možná výhra",
     "place": "Podat tiket",
     "placeNewOdds": "Podat s novými kurzy",
-    "final": "Podaný tiket nelze zrušit.",
+    "final": "Tiket můžeš upravit nebo zrušit, dokud nezačne jeho první zápas.",
     "remove": "Odebrat z tiketu",
     "started": "Zápas už začal. Odeber ho z tiketu.",
     "full": "Na tiketu může být nejvýše 10 zápasů.",
-    "stakeInvalid": "Zadej celé číslo, alespoň 1."
+    "stakeInvalid": "Zadej celé číslo, alespoň 1.",
+    "editTitle": "Úprava tiketu",
+    "save": "Uložit změny",
+    "saveNewOdds": "Uložit s novými kurzy",
+    "stopEdit": "Zahodit změny",
+    "addMatches": "Přidat zápasy",
+    "editNote": "Pro všechny tipy platí aktuální kurzy. Dokud změny neuložíš, platí původní tiket."
   },
   "bets": {
     "pending": "Čekají na výsledek",
@@ -91,7 +98,12 @@
     "paidOut": "Vyplaceno",
     "placedAt": "Podaný {{time}}",
     "missing": "Tento tiket není dostupný.",
-    "score": "Výsledek {{score}}"
+    "score": "Výsledek {{score}}",
+    "edit": "Upravit",
+    "cancel": "Zrušit tiket",
+    "cancelQuestion": "Opravdu zrušit tiket? Vrátí se ti celá sázka: {{points}}.",
+    "cancelYes": "Ano, zrušit",
+    "cancelNo": "Nechat být"
   },
   "leaderboard": {
     "daysLeft_one": "Kolo končí za {{count}} den",
@@ -141,6 +153,17 @@
     "weak_password": "Zvol si silnější heslo.",
     "email_address_invalid": "Zadej platný e-mail.",
     "over_request_rate_limit": "Příliš mnoho pokusů. Počkej pár minut.",
-    "picture_too_large": "Tuhle fotku nelze použít. Vyber jinou."
+    "picture_too_large": "Tuhle fotku nelze použít. Vyber jinou.",
+    "ticket_locked": "První zápas tohoto tiketu už začal, takže ho nelze změnit ani zrušit.",
+    "ticket_gone": "Tento tiket už neexistuje. Podívej se do Moje tikety."
+  },
+  "theme": {
+    "title": "Vzhled",
+    "question": "Jak má aplikace vypadat?",
+    "system": "Podle telefonu",
+    "light": "Světlý",
+    "dark": "Tmavý",
+    "later": "Změnit to můžeš kdykoli v profilu.",
+    "continue": "Pokračovat"
   }
 }

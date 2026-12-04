@@ -52,8 +52,9 @@ test('every league and every server error has a text', () => {
     .flatMap((file) => [...sql(file).matchAll(/\(\d+,\s+'\w+',\s+'(\w+)'/g)].map((m) => m[1]))
   expect(leagues).toHaveLength(12) // two of them switched off, but old tickets may still name them
   expect(Object.keys(en.leagues).sort()).toEqual([...leagues].sort())
-  const codes = [...sql('20261204000300_betting.sql').matchAll(/raise exception '(\w+)'/g)].map((m) => m[1])
-  expect(new Set(codes).size).toBe(11)
+  const codes = ['20261204000300_betting.sql', '20261204001100_change_ticket.sql']
+    .flatMap((file) => [...sql(file).matchAll(/raise exception '(\w+)'/g)].map((m) => m[1]))
+  expect(new Set(codes).size).toBe(13)
   expect(Object.keys(en.errors)).toEqual(expect.arrayContaining(codes))
 })
 

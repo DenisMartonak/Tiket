@@ -32,7 +32,8 @@
     "football": "Labdarúgás",
     "empty": "Most nincs meccs oddsokkal. A jégkorong oddsai általában a meccs napján jelennek meg.",
     "oddsUpdated": "Oddsok ideje: {{time}}",
-    "regulation": "Jégkorongnál a 60 perc utáni állás számít. A hosszabbítás döntetlent jelent."
+    "regulation": "Jégkorongnál a 60 perc utáni állás számít. A hosszabbítás döntetlent jelent.",
+    "allLeagues": "Minden liga"
   },
   "pick": {
     "home": "Hazai",
@@ -64,11 +65,17 @@
     "payout": "Lehetséges nyeremény",
     "place": "Fogadás leadása",
     "placeNewOdds": "Leadás az új oddsokkal",
-    "final": "A leadott fogadás nem vonható vissza.",
+    "final": "A fogadást az első meccse kezdetéig módosíthatod vagy törölheted.",
     "remove": "Törlés a szelvényről",
     "started": "A meccs már elkezdődött. Töröld a folytatáshoz.",
     "full": "Egy szelvényen legfeljebb 10 meccs lehet.",
-    "stakeInvalid": "Adj meg egy egész számot, legalább 1-et."
+    "stakeInvalid": "Adj meg egy egész számot, legalább 1-et.",
+    "editTitle": "Fogadás módosítása",
+    "save": "Módosítások mentése",
+    "saveNewOdds": "Mentés az új oddsokkal",
+    "stopEdit": "Módosítások elvetése",
+    "addMatches": "Meccsek hozzáadása",
+    "editNote": "Minden tippre az aktuális odds érvényes. Mentésig az eredeti fogadás él."
   },
   "bets": {
     "pending": "Eredményre várnak",
@@ -87,7 +94,12 @@
     "paidOut": "Kifizetve",
     "placedAt": "Leadva: {{time}}",
     "missing": "Ez a fogadás nem érhető el.",
-    "score": "Eredmény: {{score}}"
+    "score": "Eredmény: {{score}}",
+    "edit": "Módosítás",
+    "cancel": "Fogadás törlése",
+    "cancelQuestion": "Biztosan törlöd a fogadást? A teljes tétet visszakapod: {{points}}.",
+    "cancelYes": "Igen, törlöm",
+    "cancelNo": "Megtartom"
   },
   "leaderboard": {
     "daysLeft_one": "A kör {{count}} nap múlva ér véget",
@@ -135,6 +147,17 @@
     "weak_password": "Válassz erősebb jelszót.",
     "email_address_invalid": "Adj meg egy érvényes e-mail-címet.",
     "over_request_rate_limit": "Túl sok próbálkozás. Várj néhány percet.",
-    "picture_too_large": "Ez a kép nem használható. Válassz másikat."
+    "picture_too_large": "Ez a kép nem használható. Válassz másikat.",
+    "ticket_locked": "A fogadás első meccse már elkezdődött, ezért nem módosítható és nem törölhető.",
+    "ticket_gone": "Ez a fogadás már nem létezik. Nézd meg a Fogadásaim oldalt."
+  },
+  "theme": {
+    "title": "Megjelenés",
+    "question": "Hogyan nézzen ki az app?",
+    "system": "Mint a telefon",
+    "light": "Világos",
+    "dark": "Sötét",
+    "later": "Ezt bármikor módosíthatod a profilodban.",
+    "continue": "Tovább"
   }
 }

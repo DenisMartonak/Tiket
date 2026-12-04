@@ -4,7 +4,7 @@ import { randomUUID } from 'expo-crypto'
 import { errorKey } from './errors'
 import { queryClient } from './query'
 import { useSession } from './session'
-import { parseStake, type Pick, type Sport, useSlip } from './slip'
+import { parseStake, type Pick, type SlipItem, type Sport, useSlip } from './slip'
 import { supabase } from './supabase'
 
 export type TicketStatus = 'pending' | 'won' | 'lost' | 'refunded'
@@ -175,8 +175,8 @@ export type PlaceResult =
   | { kind: 'odds_changed' }
   | { kind: 'refused'; error: unknown }
 
-/** A bet whose reply was lost. It may or may not have gone through. */
-let unsureRef: string | null = null
+/** Bets whose reply was lost, by the ticket they were to replace. They may or may not have gone through. */
+const unsure = new Map<string, string>()
 
 async function findTicket(ref: string): Promise<string | null> {
   const userId = useSession.getState().userId
@@ -190,32 +190,39 @@ export async function placeBet(): Promise<PlaceResult> {
   const stake = parseStake(slip.stake)
   if (stake === null) return { kind: 'refused', error: { message: 'invalid_stake' } }
 
+  const { editing } = slip
+  const key = editing?.ticketId ?? 'new'
   const placed = (ticketId: string): PlaceResult => {
-    unsureRef = null
-    useSlip.getState().clear()
+    unsure.delete(key)
+    if (editing) useSlip.getState().stopEdit()
+    else useSlip.getState().clear()
     return { kind: 'placed', ticketId }
   }
   try {
     // If the user edited the slip after a lost reply, the first version may already be a ticket.
+    const unsureRef = unsure.get(key)
     if (unsureRef && unsureRef !== slip.ref) {
       const earlier = await findTicket(unsureRef)
       if (earlier) return placed(earlier)
-      unsureRef = null
+      unsure.delete(key)
     }
-    const { data, error } = await supabase.rpc('place_bet', {
+    const bet = {
       p_ref: slip.ref,
       p_stake: stake,
       p_selections: slip.items.map((i) => ({ match_id: i.matchId, pick: i.pick, odds: i.odds })),
-    })
+    }
+    const { data, error } = editing
+      ? await supabase.rpc('replace_ticket', { p_ticket: editing.ticketId, ...bet })
+      : await supabase.rpc('place_bet', bet)
     if (!error) return placed(data as string)
     if (error.message === 'odds_changed') {
       useSlip.getState().applyNewOdds(JSON.parse(error.details))
       return { kind: 'odds_changed' }
     }
-    if (errorKey(error) === 'errors.network') unsureRef = slip.ref
+    if (errorKey(error) === 'errors.network') unsure.set(key, slip.ref)
     return { kind: 'refused', error }
   } catch (error) {
-    if (errorKey(error) === 'errors.network') unsureRef ??= slip.ref
+    if (errorKey(error) === 'errors.network' && !unsure.has(key)) unsure.set(key, slip.ref)
     return { kind: 'refused', error }
   } finally {
     void refreshPoints()
@@ -223,6 +230,42 @@ export async function placeBet(): Promise<PlaceResult> {
 }
 
 export const usePlaceBet = () => useMutation({ mutationFn: placeBet })
+
+/** Until the first of its matches starts. The server checks this again. */
+export const canChange = (ticket: Ticket, now: number) =>
+  ticket.status === 'pending' &&
+  ticket.ticket_selections.every((s) => s.result === 'void' || (s.result === 'pending' && Date.parse(s.matches.starts_at) > now))
+
+export const useCancelTicket = () =>
+  useMutation({
+    mutationFn: async (id: string) => {
+      try {
+        // Also succeeds if the ticket is already gone, so trying again after a lost reply is fine.
+        const { error } = await supabase.rpc('cancel_ticket', { p_ticket: id })
+        if (error) throw error
+        if (useSlip.getState().editing?.ticketId === id) useSlip.getState().stopEdit()
+      } finally {
+        void refreshPoints()
+      }
+    },
+  })
+
+/** Loads a ticket into the slip, with the odds it would get now. */
+export const useEditTicket = () =>
+  useMutation({
+    mutationFn: async (ticket: Ticket) => {
+      const open = ticket.ticket_selections.filter((s) => s.result !== 'void')
+      const rows = await read<{ id: string; odds_home: number; odds_draw: number; odds_away: number }[]>(
+        supabase.from('matches').select('id, odds_home, odds_draw, odds_away').in('id', open.map((s) => s.match_id)),
+      )
+      const items = open.map((s): SlipItem => {
+        const { home_name: home, away_name: away, starts_at: startsAt, leagues } = s.matches
+        const odds = rows.find((r) => r.id === s.match_id)?.[`odds_${s.pick}`] ?? s.odds
+        return { matchId: s.match_id, home, away, sport: leagues.sport, startsAt, pick: s.pick, odds }
+      })
+      useSlip.getState().startEdit(ticket.id, items, ticket.stake)
+    },
+  })
 
 async function updateProfile(values: { name?: string; avatar_path?: string | null }) {
   const { error } = await supabase.from('profiles').update(values).eq('id', useSession.getState().userId!)

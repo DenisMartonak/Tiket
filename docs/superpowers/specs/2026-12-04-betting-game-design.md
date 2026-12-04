@@ -63,7 +63,10 @@ The owner is building it for a friend.
 - Odds lock on placing. If the stored odds changed since the user saw them, the bet is
   refused and the new odds are shown for confirmation. **[call]**
 - No betting from the scheduled start of a match. The server's clock decides.
-- Bets are final. No cancelling or editing.
+- A ticket can be cancelled or edited until the first of its matches starts (added by the
+  owner on 2026-12-04). Cancelling returns the whole stake and deletes the ticket. Editing
+  replaces the ticket in one step: picks and stake can change, and every pick gets the
+  current odds. If the new version is refused, the old ticket stays. **[call: current odds]**
 - A ticket wins if every selection wins and loses as soon as one loses.
 
 ### Results
@@ -213,6 +216,10 @@ Four tabs: Matches, My bets, Leaderboard, Profile. Sign-in and registration come
 └───────────────────────────┘   └───────────────────────────┘
 ```
 
+- Under All, Hockey and Football, a second row lists the leagues that have matches now.
+  Choosing one shows only its matches.
+- Light or dark, or the same as the phone. Asked once at the first start, and can be changed
+  in Profile. The betting slip stays yellow in both. **[call]**
 - Match times are shown in the phone's time zone.
 - Matches whose odds are more than 36 hours old are not offered, so one missed refresh
   does not empty the list. **[call]** The odds' last update time is visible.

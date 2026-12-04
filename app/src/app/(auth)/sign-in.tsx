@@ -8,9 +8,10 @@ import { Txt } from '@/components/Txt'
 import { errorKey } from '@/lib/errors'
 import { supabase } from '@/lib/supabase'
 import { validEmail } from '@/lib/validation'
-import { colors } from '@/theme'
+import { useColors } from '@/theme'
 
 export default function SignIn() {
+  const colors = useColors()
   const { t } = useTranslation()
   const router = useRouter()
   const [email, setEmail] = useState('')

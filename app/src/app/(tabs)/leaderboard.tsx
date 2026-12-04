@@ -6,9 +6,10 @@ import { StateMessage } from '@/components/StateMessage'
 import { refreshPoints, useLeaderboard, useRounds } from '@/lib/api'
 import { useSession } from '@/lib/session'
 import { useNow } from '@/lib/useNow'
-import { colors } from '@/theme'
+import { useColors } from '@/theme'
 
 export default function Leaderboard() {
+  const colors = useColors()
   const router = useRouter()
   const userId = useSession((s) => s.userId)
   const board = useLeaderboard()
@@ -21,7 +22,7 @@ export default function Leaderboard() {
       data={board.data ?? []}
       keyExtractor={(row) => row.user_id}
       refreshControl={
-        <RefreshControl refreshing={refreshing} colors={[colors.rink]}
+        <RefreshControl refreshing={refreshing} colors={[colors.accent]} progressBackgroundColor={colors.card}
           onRefresh={async () => { setRefreshing(true); await refreshPoints(); setRefreshing(false) }} />
       }
       ListHeaderComponent={<RoundStatus current={rounds.data?.current ?? null} finishing={rounds.data?.finishing ?? []} now={now} />}

@@ -3,12 +3,14 @@ import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { RefreshControl, SectionList, StyleSheet, View } from 'react-native'
 import { StateMessage } from '@/components/StateMessage'
+import { TicketActions } from '@/components/TicketActions'
 import { TicketCard } from '@/components/TicketCard'
 import { Txt } from '@/components/Txt'
 import { refreshPoints, useMyTickets } from '@/lib/api'
-import { colors, space } from '@/theme'
+import { space, useColors } from '@/theme'
 
 export default function Bets() {
+  const colors = useColors()
   const { t } = useTranslation()
   const router = useRouter()
   const tickets = useMyTickets()
@@ -25,11 +27,16 @@ export default function Bets() {
       keyExtractor={(x) => x.id}
       stickySectionHeadersEnabled={false}
       refreshControl={
-        <RefreshControl refreshing={refreshing} colors={[colors.rink]}
+        <RefreshControl refreshing={refreshing} colors={[colors.accent]} progressBackgroundColor={colors.card}
           onRefresh={async () => { setRefreshing(true); await refreshPoints(); setRefreshing(false) }} />
       }
       renderSectionHeader={({ section }) => <Txt kind="heading" style={styles.heading}>{t(`bets.${section.key}`)}</Txt>}
-      renderItem={({ item }) => <TicketCard ticket={item} />}
+      renderItem={({ item }) => (
+        <View>
+          <TicketCard ticket={item} />
+          <TicketActions ticket={item} />
+        </View>
+      )}
       ItemSeparatorComponent={() => <View style={styles.gap} />}
       ListEmptyComponent={
         tickets.isPending ? <StateMessage kind="loading" />

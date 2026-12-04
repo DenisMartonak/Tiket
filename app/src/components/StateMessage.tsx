@@ -1,7 +1,7 @@
 import { useTranslation } from 'react-i18next'
 import { ActivityIndicator, StyleSheet, View } from 'react-native'
 import { errorKey } from '@/lib/errors'
-import { colors, space } from '@/theme'
+import { space, useColors } from '@/theme'
 import { Button } from './Button'
 import { Txt } from './Txt'
 
@@ -14,11 +14,12 @@ interface Props {
 }
 
 export function StateMessage({ kind, text, error, action, onRetry }: Props) {
+  const colors = useColors()
   const { t } = useTranslation()
   if (kind === 'loading') {
     return (
       <View style={styles.box}>
-        <ActivityIndicator size="large" color={colors.rink} accessibilityLabel={t('common.loading')} />
+        <ActivityIndicator size="large" color={colors.accent} accessibilityLabel={t('common.loading')} />
       </View>
     )
   }

@@ -1,5 +1,5 @@
-import { StyleSheet, TextInput, type TextInputProps, View } from 'react-native'
-import { colors, fonts, space, TOUCH } from '@/theme'
+import { TextInput, type TextInputProps, View } from 'react-native'
+import { fonts, space, themed, TOUCH, useColors } from '@/theme'
 import { Txt } from './Txt'
 
 interface Props extends TextInputProps {
@@ -8,6 +8,8 @@ interface Props extends TextInputProps {
 }
 
 export function Field({ label, error, style, ...rest }: Props) {
+  const colors = useColors()
+  const styles = useStyles()
   return (
     <View style={styles.box}>
       <Txt kind="strong">{label}</Txt>
@@ -17,11 +19,11 @@ export function Field({ label, error, style, ...rest }: Props) {
   )
 }
 
-const styles = StyleSheet.create({
+const useStyles = themed((colors) => ({
   box: { gap: space.xs },
   input: {
     minHeight: TOUCH, borderWidth: 1.5, borderColor: colors.mute, borderRadius: 6, paddingHorizontal: space.m,
-    backgroundColor: colors.white, color: colors.ink, fontFamily: fonts.body, fontSize: 16,
+    backgroundColor: colors.card, color: colors.ink, fontFamily: fonts.body, fontSize: 16,
   },
   wrong: { borderColor: colors.lost },
-})
+}))

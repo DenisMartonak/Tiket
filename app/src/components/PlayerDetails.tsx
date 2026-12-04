@@ -1,14 +1,16 @@
 import { useTranslation } from 'react-i18next'
-import { StyleSheet, View } from 'react-native'
+import { View } from 'react-native'
 import { currentLanguage } from '@/i18n'
 import { type LeaderboardRow, usePlayer } from '@/lib/api'
 import { formatPoints } from '@/lib/format'
-import { colors, space } from '@/theme'
+import { space, themed, useColors } from '@/theme'
 import { StateMessage } from './StateMessage'
 import { TicketCard } from './TicketCard'
 import { Txt } from './Txt'
 
 export function Scores({ row }: { row: LeaderboardRow }) {
+  const colors = useColors()
+  const styles = useStyles()
   const { t } = useTranslation()
   const lang = currentLanguage()
   return (
@@ -26,6 +28,8 @@ export function Scores({ row }: { row: LeaderboardRow }) {
 }
 
 export function PlayerDetails({ id, withTickets }: { id: string; withTickets: boolean }) {
+  const colors = useColors()
+  const styles = useStyles()
   const { t } = useTranslation()
   const lang = currentLanguage()
   const player = usePlayer(id)
@@ -55,9 +59,9 @@ export function PlayerDetails({ id, withTickets }: { id: string; withTickets: bo
   )
 }
 
-const styles = StyleSheet.create({
+const useStyles = themed((colors) => ({
   grow: { flex: 1 },
   scores: { flexDirection: 'row', gap: space.m },
   section: { gap: space.s },
   round: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', borderBottomWidth: 1, borderColor: colors.line, paddingVertical: space.s },
-})
+}))

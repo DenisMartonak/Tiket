@@ -2,9 +2,10 @@ import { Tabs } from 'expo-router'
 import { useTranslation } from 'react-i18next'
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
 import { Icon, type IconName } from '@/components/Icon'
-import { colors, fonts } from '@/theme'
+import { fonts, useColors } from '@/theme'
 
 export default function TabsLayout() {
+  const colors = useColors()
   const { t } = useTranslation()
   const { bottom } = useSafeAreaInsets()
   const tab = (name: IconName) => ({
@@ -19,10 +20,10 @@ export default function TabsLayout() {
         headerTitleStyle: { fontFamily: fonts.strong, fontSize: 24, color: colors.ink },
         headerTitleAlign: 'left',
         sceneStyle: { backgroundColor: colors.ice },
-        tabBarActiveTintColor: colors.rink,
+        tabBarActiveTintColor: colors.accent,
         tabBarInactiveTintColor: colors.mute,
         tabBarLabelStyle: { fontFamily: fonts.strong, fontSize: 12, lineHeight: 18 },
-        tabBarStyle: { backgroundColor: colors.white, borderTopColor: colors.line, height: 64 + bottom, paddingTop: 4, paddingBottom: 6 + bottom },
+        tabBarStyle: { backgroundColor: colors.card, borderTopColor: colors.line, height: 64 + bottom, paddingTop: 4, paddingBottom: 6 + bottom },
       }}
     >
       <Tabs.Screen name="index" options={tab('matches')} />

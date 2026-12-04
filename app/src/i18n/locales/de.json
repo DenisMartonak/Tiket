@@ -32,7 +32,8 @@
     "football": "Fußball",
     "empty": "Gerade gibt es keine Spiele mit Quoten. Eishockey-Quoten erscheinen meist erst am Spieltag.",
     "oddsUpdated": "Quoten vom {{time}}",
-    "regulation": "Beim Eishockey zählt der Stand nach 60 Minuten. Verlängerung heißt Unentschieden."
+    "regulation": "Beim Eishockey zählt der Stand nach 60 Minuten. Verlängerung heißt Unentschieden.",
+    "allLeagues": "Alle Ligen"
   },
   "pick": {
     "home": "Heim",
@@ -64,11 +65,17 @@
     "payout": "Möglicher Gewinn",
     "place": "Wette abgeben",
     "placeNewOdds": "Mit neuen Quoten abgeben",
-    "final": "Eine abgegebene Wette kann nicht storniert werden.",
+    "final": "Du kannst eine Wette ändern oder stornieren, bis ihr erstes Spiel beginnt.",
     "remove": "Vom Wettschein entfernen",
     "started": "Das Spiel hat begonnen. Entferne es, um fortzufahren.",
     "full": "Ein Wettschein fasst höchstens 10 Spiele.",
-    "stakeInvalid": "Gib eine ganze Zahl ein, mindestens 1."
+    "stakeInvalid": "Gib eine ganze Zahl ein, mindestens 1.",
+    "editTitle": "Wette ändern",
+    "save": "Änderungen speichern",
+    "saveNewOdds": "Mit neuen Quoten speichern",
+    "stopEdit": "Änderungen verwerfen",
+    "addMatches": "Spiele hinzufügen",
+    "editNote": "Für alle Tipps gelten die aktuellen Quoten. Bis du speicherst, gilt die ursprüngliche Wette."
   },
   "bets": {
     "pending": "Warten auf Ergebnisse",
@@ -87,7 +94,12 @@
     "paidOut": "Ausgezahlt",
     "placedAt": "Abgegeben {{time}}",
     "missing": "Diese Wette ist nicht verfügbar.",
-    "score": "Ergebnis {{score}}"
+    "score": "Ergebnis {{score}}",
+    "edit": "Ändern",
+    "cancel": "Wette stornieren",
+    "cancelQuestion": "Wette wirklich stornieren? Du bekommst den ganzen Einsatz zurück: {{points}}.",
+    "cancelYes": "Ja, stornieren",
+    "cancelNo": "Behalten"
   },
   "leaderboard": {
     "daysLeft_one": "Runde endet in {{count}} Tag",
@@ -135,6 +147,17 @@
     "weak_password": "Wähle ein stärkeres Passwort.",
     "email_address_invalid": "Gib eine gültige E-Mail-Adresse ein.",
     "over_request_rate_limit": "Zu viele Versuche. Warte ein paar Minuten.",
-    "picture_too_large": "Dieses Bild kann nicht verwendet werden. Wähle ein anderes."
+    "picture_too_large": "Dieses Bild kann nicht verwendet werden. Wähle ein anderes.",
+    "ticket_locked": "Das erste Spiel dieser Wette hat begonnen. Sie kann nicht mehr geändert oder storniert werden.",
+    "ticket_gone": "Diese Wette gibt es nicht mehr. Sieh unter Meine Wetten nach."
+  },
+  "theme": {
+    "title": "Darstellung",
+    "question": "Wie soll die App aussehen?",
+    "system": "Wie das Handy",
+    "light": "Hell",
+    "dark": "Dunkel",
+    "later": "Das kannst du jederzeit im Profil ändern.",
+    "continue": "Weiter"
   }
 }

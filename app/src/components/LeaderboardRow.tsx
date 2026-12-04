@@ -1,14 +1,27 @@
 import { useTranslation } from 'react-i18next'
-import { Pressable, StyleSheet, View } from 'react-native'
+import { Pressable, View } from 'react-native'
 import { currentLanguage } from '@/i18n'
 import type { LeaderboardRow as Row, Round } from '@/lib/api'
 import { formatPoints } from '@/lib/format'
 import { daysLeft } from '@/lib/round'
-import { colors, space } from '@/theme'
+import { paper, PaperContext, space, themed, useColors } from '@/theme'
 import { Avatar } from './Avatar'
 import { Txt } from './Txt'
 
-export function LeaderboardRow({ row, me, onPress }: { row: Row; me: boolean; onPress: () => void }) {
+interface Props {
+  row: Row
+  me: boolean
+  onPress: () => void
+}
+
+/** Your own row is printed on yellow paper. */
+export function LeaderboardRow(props: Props) {
+  return props.me ? <PaperContext.Provider value={paper}><Line {...props} /></PaperContext.Provider> : <Line {...props} />
+}
+
+function Line({ row, me, onPress }: Props) {
+  const colors = useColors()
+  const styles = useStyles()
   const { t } = useTranslation()
   const lang = currentLanguage()
   return (
@@ -29,6 +42,8 @@ export function LeaderboardRow({ row, me, onPress }: { row: Row; me: boolean; on
 }
 
 export function RoundStatus({ current, finishing, now }: { current: Round | null; finishing: Round[]; now: number }) {
+  const colors = useColors()
+  const styles = useStyles()
   const { t } = useTranslation()
   return (
     <View style={styles.status}>
@@ -39,8 +54,8 @@ export function RoundStatus({ current, finishing, now }: { current: Round | null
   )
 }
 
-const styles = StyleSheet.create({
-  row: { flexDirection: 'row', alignItems: 'center', gap: space.s, paddingHorizontal: space.m, paddingVertical: space.s, minHeight: 64, backgroundColor: colors.white, borderBottomWidth: 1, borderColor: colors.line },
+const useStyles = themed((colors) => ({
+  row: { flexDirection: 'row', alignItems: 'center', gap: space.s, paddingHorizontal: space.m, paddingVertical: space.s, minHeight: 64, backgroundColor: colors.card, borderBottomWidth: 1, borderColor: colors.line },
   me: { backgroundColor: colors.slip, borderColor: colors.slipEdge },
   pressed: { opacity: 0.75 },
   rank: { minWidth: 26, textAlign: 'center' },
@@ -48,4 +63,4 @@ const styles = StyleSheet.create({
   round: { flexDirection: 'row', gap: space.xs, flexWrap: 'wrap' },
   score: { fontSize: 30, lineHeight: 34 },
   status: { padding: space.m, gap: space.xs },
-})
+}))

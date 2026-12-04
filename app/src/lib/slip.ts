@@ -31,11 +31,16 @@ interface SlipState {
   stake: string
   /** Identifies this exact bet, so that sending it twice places it once. */
   ref: string
+  /** The placed ticket this slip will replace, if any. */
+  editing: { ticketId: string; stake: number } | null
   /** Returns false if the slip is full. */
   toggle(match: SlipMatch, pick: Pick): boolean
   remove(matchId: string): void
   setStake(stake: string): void
   applyNewOdds(rows: { match_id: string; pick: string; odds: number }[]): void
+  /** Puts an unfinished slip aside until the edit is saved or discarded. */
+  startEdit(ticketId: string, items: SlipItem[], stake: number): void
+  stopEdit(): void
   clear(): void
   totalOdds(): number
   payout(stake: number): number
@@ -45,11 +50,13 @@ interface SlipState {
 const product = (items: SlipItem[]) => items.reduce((total, i) => total * BigInt(Math.round(i.odds * 1000)), 1n)
 
 export const useSlip = create<SlipState>((set, get) => {
+  let aside: { items: SlipItem[]; stake: string } = { items: [], stake: '' }
   const change = (values: { items?: SlipItem[]; stake?: string }) => set({ ...values, ref: randomUUID() })
   return {
     items: [],
     stake: '',
     ref: randomUUID(),
+    editing: null,
     toggle(match, pick) {
       const { items } = get()
       const current = items.find((i) => i.matchId === match.id)
@@ -74,7 +81,21 @@ export const useSlip = create<SlipState>((set, get) => {
           return row ? { ...i, odds: row.odds } : i
         }),
       }),
-    clear: () => change({ items: [], stake: '' }),
+    startEdit(ticketId, items, stake) {
+      if (!get().editing) aside = { items: get().items, stake: get().stake }
+      set({ editing: { ticketId, stake } })
+      change({ items, stake: String(stake) })
+    },
+    stopEdit() {
+      if (!get().editing) return
+      set({ editing: null })
+      change(aside)
+    },
+    clear() {
+      aside = { items: [], stake: '' }
+      set({ editing: null })
+      change(aside)
+    },
     totalOdds: () => Number(product(get().items)) / 1000 ** get().items.length,
     payout: (stake) => Number((BigInt(stake) * product(get().items)) / 1000n ** BigInt(get().items.length)),
   }

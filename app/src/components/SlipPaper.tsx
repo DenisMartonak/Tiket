@@ -1,7 +1,7 @@
 import { type ReactNode, useState } from 'react'
 import { StyleSheet, View, type ViewStyle } from 'react-native'
 import Svg, { Path } from 'react-native-svg'
-import { colors, space } from '@/theme'
+import { paper, PaperContext, space } from '@/theme'
 
 const TOOTH = 10
 
@@ -13,10 +13,12 @@ export function SlipPaper({ children, style }: { children: ReactNode; style?: Vi
   const edge = Array.from({ length: teeth }, (_, i) => `L${(i + 0.5) * step} 6 L${(i + 1) * step} 0`).join(' ')
   return (
     <View onLayout={(e) => setWidth(e.nativeEvent.layout.width)}>
-      <View style={[styles.paper, style]}>{children}</View>
+      <View style={[styles.paper, style]}>
+        <PaperContext.Provider value={paper}>{children}</PaperContext.Provider>
+      </View>
       {width > 0 && (
         <Svg width={width} height={6} style={styles.edge}>
-          <Path d={`M0 0 ${edge} Z`} fill={colors.slip} />
+          <Path d={`M0 0 ${edge} Z`} fill={paper.slip} />
         </Svg>
       )}
     </View>
@@ -24,6 +26,6 @@ export function SlipPaper({ children, style }: { children: ReactNode; style?: Vi
 }
 
 const styles = StyleSheet.create({
-  paper: { backgroundColor: colors.slip, padding: space.m, gap: space.s },
+  paper: { backgroundColor: paper.slip, padding: space.m, gap: space.s },
   edge: { marginTop: -0.5 },
 })

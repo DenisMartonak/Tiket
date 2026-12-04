@@ -8,15 +8,18 @@ import { Field } from '@/components/Field'
 import { LanguagePicker } from '@/components/LanguagePicker'
 import { PlayerDetails, Scores } from '@/components/PlayerDetails'
 import { StateMessage } from '@/components/StateMessage'
+import { ThemePicker } from '@/components/ThemePicker'
 import { Txt } from '@/components/Txt'
 import { useLeaderboard, useUpdateName, useUploadAvatar } from '@/lib/api'
+import { setAppearance } from '@/lib/appearance'
 import { errorKey } from '@/lib/errors'
 import { disablePush, enablePush, pushAvailable, type PushOutcome, pushState } from '@/lib/push'
 import { signOut, useSession } from '@/lib/session'
 import { validName } from '@/lib/validation'
-import { colors, space, TOUCH } from '@/theme'
+import { space, TOUCH, useColors } from '@/theme'
 
 export default function Profile() {
+  const colors = useColors()
   const { t } = useTranslation()
   const userId = useSession((s) => s.userId)
   const board = useLeaderboard()
@@ -71,6 +74,10 @@ export default function Profile() {
         <Txt kind="heading">{t('profile.language')}</Txt>
         <LanguagePicker />
       </View>
+      <View style={styles.section}>
+        <Txt kind="heading">{t('theme.title')}</Txt>
+        <ThemePicker onChange={(choice) => void setAppearance(choice)} />
+      </View>
       {leaveError ? <Txt color={colors.lost} accessibilityRole="alert">{t(errorKey(leaveError))}</Txt> : null}
       <Button kind="danger" label={t('profile.signOut')} onPress={leave} busy={leaving} />
     </ScrollView>
@@ -78,6 +85,7 @@ export default function Profile() {
 }
 
 function NotificationSwitch() {
+  const colors = useColors()
   const { t } = useTranslation()
   const [on, setOn] = useState(false)
   const [busy, setBusy] = useState(false)
@@ -105,7 +113,7 @@ function NotificationSwitch() {
       <View style={styles.setting}>
         <Txt style={styles.grow}>{t('profile.notifications')}</Txt>
         <Switch accessibilityLabel={t('profile.notifications')} value={on} disabled={busy} onValueChange={change}
-          trackColor={{ true: colors.rink, false: colors.line }} thumbColor={colors.white} />
+          trackColor={{ true: colors.fill, false: colors.line }} thumbColor={colors.onFill} />
       </View>
       {problem === 'denied' && (
         <>

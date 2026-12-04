@@ -1,7 +1,7 @@
-import { useRouter } from 'expo-router'
+import { Stack, useRouter } from 'expo-router'
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { KeyboardAvoidingView, Platform, Pressable, ScrollView, StyleSheet, View } from 'react-native'
+import { KeyboardAvoidingView, Platform, Pressable, ScrollView, View } from 'react-native'
 import { SafeAreaView } from 'react-native-safe-area-context'
 import { Button } from '@/components/Button'
 import { Field } from '@/components/Field'
@@ -16,14 +16,19 @@ import { formatKickoff, formatOdds, formatPoints } from '@/lib/format'
 import { askAfterFirstBet } from '@/lib/push'
 import { parseStake, useSlip } from '@/lib/slip'
 import { useNow } from '@/lib/useNow'
-import { colors, space, TOUCH } from '@/theme'
+import { paper, space, themed, TOUCH, useColors } from '@/theme'
 
 export default function SlipScreen() {
+  const colors = useColors()
+  const styles = useStyles()
   const { t } = useTranslation()
   const router = useRouter()
   const lang = currentLanguage()
   const slip = useSlip()
-  const balance = useMyBalance()
+  const { editing } = slip
+  const left = useMyBalance()
+  // Saving an edit returns the old stake first.
+  const balance = left === null ? null : left + (editing?.stake ?? 0)
   const place = usePlaceBet()
   const now = useNow()
   const [problem, setProblem] = useState<string | null>(null)
@@ -38,7 +43,9 @@ export default function SlipScreen() {
   async function submit() {
     setProblem(null)
     const result = await place.mutateAsync()
-    if (result.kind === 'placed') {
+    if (result.kind === 'placed' && editing) {
+      router.dismissTo('/bets')
+    } else if (result.kind === 'placed') {
       void askAfterFirstBet()
       router.replace(`/ticket/${result.ticketId}`)
     } else if (result.kind === 'odds_changed') {
@@ -50,16 +57,27 @@ export default function SlipScreen() {
     }
   }
 
+  function discard() {
+    slip.stopEdit()
+    router.dismissTo('/bets')
+  }
+
+  const title = <Stack.Screen options={{ title: t(editing ? 'slip.editTitle' : 'slip.title') }} />
+  const stop = editing && <Button kind="plain" label={t('slip.stopEdit')} onPress={discard} disabled={place.isPending} />
+
   if (slip.items.length === 0 && !place.isPending) {
     return (
       <SafeAreaView edges={['bottom']} style={styles.screen}>
-        <StateMessage kind="empty" text={t('slip.empty')} action={{ label: t('bets.browse'), onPress: () => router.back() }} />
+        {title}
+        <StateMessage kind="empty" text={t('slip.empty')} action={{ label: t('bets.browse'), onPress: () => router.dismissTo('/') }} />
+        {stop}
       </SafeAreaView>
     )
   }
 
   return (
     <SafeAreaView edges={['bottom']} style={styles.screen}>
+      {title}
       <KeyboardAvoidingView style={styles.screen} behavior={Platform.OS === 'web' ? undefined : 'padding'} keyboardVerticalOffset={80}>
         <ScrollView contentContainerStyle={styles.content} keyboardShouldPersistTaps="handled">
           <SlipPaper>
@@ -69,12 +87,12 @@ export default function SlipScreen() {
                   <Txt kind="strong">{item.home} – {item.away}</Txt>
                   <Txt kind="small">{formatKickoff(item.startsAt, lang)}</Txt>
                   <Txt>{t(`pick.${item.pick}`)}</Txt>
-                  {started(item.startsAt) && <Txt kind="small" color={colors.lost}>{t('slip.started')}</Txt>}
+                  {started(item.startsAt) && <Txt kind="small" color={paper.lost}>{t('slip.started')}</Txt>}
                 </View>
                 <Txt kind="number">{formatOdds(item.odds, lang)}</Txt>
                 <Pressable accessibilityRole="button" accessibilityLabel={`${t('slip.remove')}: ${item.home} – ${item.away}`}
                   onPress={() => slip.remove(item.matchId)} style={styles.remove}>
-                  <Icon name="close" color={colors.ink} size={20} />
+                  <Icon name="close" color={paper.ink} size={20} />
                 </Pressable>
               </View>
             ))}
@@ -88,6 +106,8 @@ export default function SlipScreen() {
             </View>
           </SlipPaper>
 
+          {editing && <Button kind="plain" label={t('slip.addMatches')} onPress={() => router.dismissTo('/')} disabled={place.isPending} />}
+
           <View style={styles.stake}>
             <View style={styles.grow}>
               <Field label={t('slip.stake')} value={slip.stake} onChangeText={slip.setStake} keyboardType="number-pad" maxLength={15} error={stakeError} />
@@ -99,16 +119,17 @@ export default function SlipScreen() {
 
           {slip.items.some((i) => i.sport === 'hockey') && <Txt kind="small" color={colors.mute}>{t('matches.regulation')}</Txt>}
           {problem && <Txt color={colors.lost} accessibilityRole="alert">{t(problem)}</Txt>}
-          <Button label={t(oddsChanged ? 'slip.placeNewOdds' : 'slip.place')} onPress={submit} busy={place.isPending}
+          <Button label={t(editing ? (oddsChanged ? 'slip.saveNewOdds' : 'slip.save') : oddsChanged ? 'slip.placeNewOdds' : 'slip.place')} onPress={submit} busy={place.isPending}
             disabled={stake === null || tooMuch || blocked || slip.items.length === 0} />
-          <Txt kind="small" color={colors.mute} style={styles.center}>{t('slip.final')}</Txt>
+          <Txt kind="small" color={colors.mute} style={styles.center}>{t(editing ? 'slip.editNote' : 'slip.final')}</Txt>
+          {stop}
         </ScrollView>
       </KeyboardAvoidingView>
     </SafeAreaView>
   )
 }
 
-const styles = StyleSheet.create({
+const useStyles = themed((colors) => ({
   screen: { flex: 1, backgroundColor: colors.ice },
   content: { padding: space.m, gap: space.m },
   grow: { flex: 1 },
@@ -118,4 +139,4 @@ const styles = StyleSheet.create({
   stake: { flexDirection: 'row', alignItems: 'flex-start', gap: space.s },
   max: { marginTop: 26 },
   center: { textAlign: 'center' },
-})
+}))
