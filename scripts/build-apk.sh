@@ -39,7 +39,9 @@ if [ ! -f "$keystore" ]; then
 fi
 
 (cd app && npx expo prebuild --platform android --clean --no-install)
-(cd app/android && ./gradlew --no-daemon assembleRelease)
+# Real phones only (no emulators), on a few cores: compiling on all of them needs over 10 GB of memory.
+(cd app/android && taskset -c "${BETTING_GAME_CORES:-0-2}" ./gradlew --no-daemon --max-workers=2 \
+  -PreactNativeArchitectures=armeabi-v7a,arm64-v8a assembleRelease)
 
 mkdir -p dist
 tools=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)

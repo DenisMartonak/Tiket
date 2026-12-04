@@ -89,6 +89,7 @@
     "daysLeft_one": "A kör {{count}} nap múlva ér véget",
     "daysLeft_other": "A kör {{count}} nap múlva ér véget",
     "rule": "A kör végén az 1000 pont feletti rész hozzáadódik az összpontszámhoz.",
+    "practice": "Ez próbakör. Nem számít bele a pontszámba, utána mindenki újra 1000 ponttal indul.",
     "finishing": "A(z) {{number}}. kör még eredményekre vár.",
     "thisRound": "Ez a kör",
     "total": "Összesen"

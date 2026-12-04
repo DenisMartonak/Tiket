@@ -14,7 +14,7 @@ select results_eq(
 
 select is((select count(*)::int from public.leagues where sport = 'hockey'), 4, 'four hockey leagues');
 
-select is((select value from public.settings where key = 'round_anchor'), '2026-11-30', 'round anchor is set');
+select is((select value from public.settings where key = 'round_anchor'), '2026-12-07', 'round 1 starts on launch day');
 
 select is_empty(
   $$select c.relname from pg_class c join pg_namespace n on n.oid = c.relnamespace

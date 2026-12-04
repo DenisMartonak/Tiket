@@ -33,8 +33,8 @@ export function RoundStatus({ current, finishing, now }: { current: Round | null
   return (
     <View style={styles.status}>
       {current && <Txt kind="heading">{t('leaderboard.daysLeft', { count: daysLeft(current.ends_at, now) })}</Txt>}
-      <Txt kind="small" color={colors.mute}>{t('leaderboard.rule')}</Txt>
-      {finishing.map((r) => <Txt key={r.id} kind="small">{t('leaderboard.finishing', { number: r.number })}</Txt>)}
+      <Txt kind="small" color={colors.mute}>{t(current && current.number < 1 ? 'leaderboard.practice' : 'leaderboard.rule')}</Txt>
+      {finishing.filter((r) => r.number >= 1).map((r) => <Txt key={r.id} kind="small">{t('leaderboard.finishing', { number: r.number })}</Txt>)}
     </View>
   )
 }

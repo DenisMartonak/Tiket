@@ -89,6 +89,7 @@
     "daysLeft_one": "Round ends in {{count}} day",
     "daysLeft_other": "Round ends in {{count}} days",
     "rule": "Everything above 1000 points at the end of a round is added to your total.",
+    "practice": "This is a practice round. It does not count, and everyone starts again with 1000 points after it.",
     "finishing": "Round {{number}} is still waiting for results.",
     "thisRound": "This round",
     "total": "Total"

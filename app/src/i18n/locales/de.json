@@ -89,6 +89,7 @@
     "daysLeft_one": "Runde endet in {{count}} Tag",
     "daysLeft_other": "Runde endet in {{count}} Tagen",
     "rule": "Alles über 1000 Punkte am Rundenende zählt zur Gesamtwertung.",
+    "practice": "Das ist eine Proberunde. Sie zählt nicht, danach starten alle wieder mit 1000 Punkten.",
     "finishing": "Runde {{number}} wartet noch auf Ergebnisse.",
     "thisRound": "Diese Runde",
     "total": "Gesamt"

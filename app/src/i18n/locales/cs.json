@@ -95,6 +95,7 @@
     "daysLeft_many": "Kolo končí za {{count}} dne",
     "daysLeft_other": "Kolo končí za {{count}} dní",
     "rule": "Do celkového skóre se počítá vše nad 1000 bodů na konci kola.",
+    "practice": "Tohle je zkušební kolo. Body se do skóre nepočítají a pak začnou všichni znovu s 1000 body.",
     "finishing": "Kolo {{number}} ještě čeká na výsledky.",
     "thisRound": "Toto kolo",
     "total": "Celkem"

@@ -1,6 +1,7 @@
 import { fireEvent, render, screen } from '@testing-library/react-native'
 import { LeaderboardRow, RoundStatus } from '@/components/LeaderboardRow'
 import { setLanguage } from '@/i18n'
+import en from '@/i18n/locales/en.json'
 import { daysLeft } from '@/lib/round'
 
 const row = { user_id: 'p', name: 'Peter', avatar_path: null, total_score: 1410, round_balance: 1320, rank: 2 }
@@ -29,4 +30,16 @@ test.each([[1, 'Kolo končí o 1 deň'], [3, 'Kolo končí o 3 dni'], [5, 'Kolo 
   const now = new Date('2026-12-13T12:00:00Z').getTime() - (days - 1) * 86_400_000
   await render(<RoundStatus current={{ id: 1, number: 1, starts_at: '', ends_at: '2026-12-13T23:00:00Z', closed_at: null }} finishing={[]} now={now} />)
   expect(screen.getByText(text)).toBeTruthy()
+})
+
+test('the practice round says that it does not count', async () => {
+  const round = (number: number) => ({ id: number, number, starts_at: '', ends_at: '2026-12-06T23:00:00Z', closed_at: null })
+  const now = Date.parse('2026-12-05T12:00:00Z')
+  const view = await render(<RoundStatus current={round(0)} finishing={[]} now={now} />)
+  expect(screen.getByText(en.leaderboard.practice)).toBeTruthy()
+  expect(screen.queryByText(en.leaderboard.rule)).toBeNull()
+  await view.rerender(<RoundStatus current={round(1)} finishing={[round(0)]} now={now} />)
+  expect(screen.queryByText(en.leaderboard.practice)).toBeNull()
+  expect(screen.getByText(en.leaderboard.rule)).toBeTruthy()
+  expect(screen.queryByText(/Round 0/)).toBeNull()
 })

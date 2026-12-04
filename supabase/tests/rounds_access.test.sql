@@ -3,6 +3,7 @@ begin;
 select no_plan();
 
 -- Round calendar
+update settings set value = '2026-11-30' where key = 'round_anchor';
 select results_eq(
   $$select number, starts_at, ends_at from round_bounds('2026-12-04 12:00+01')$$,
   $$values (1, '2026-11-29 23:00Z'::timestamptz, '2026-12-13 23:00Z'::timestamptz)$$,
