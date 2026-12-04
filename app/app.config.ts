@@ -7,7 +7,7 @@ const firebase = './google-services.json'
 const push = existsSync(join(__dirname, firebase))
 
 // The only place to change for a release. 1.2.3 becomes the version code 10203, which Android needs to grow.
-const version = '1.2.0'
+const version = '1.2.1'
 const [major, minor, patch] = version.split('.').map(Number)
 
 const config: ExpoConfig = {

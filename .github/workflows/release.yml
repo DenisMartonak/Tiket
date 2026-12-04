@@ -73,9 +73,16 @@ jobs:
           BETTING_GAME_HOME: ${{ runner.temp }}/signing
         run: |
           [[ -n "$KEYSTORE" && -n "$PASSWORD" ]] || { echo "::error::The signing secrets are missing. See README.md."; exit 1; }
+          # Terminals add things that are easily copied along: an end mark, a line break, the next prompt.
+          key="$(tr -d '[:space:]' <<< "$KEYSTORE" | sed -E 's/(=+).*/\1/' | tr -cd 'A-Za-z0-9+/=')"
+          password="$(tr -cd 'A-Za-z0-9' <<< "$PASSWORD")"
           (umask 077; mkdir -p "$BETTING_GAME_HOME"
-           base64 -d <<< "$KEYSTORE" > "$BETTING_GAME_HOME/release.keystore"
-           printf '%s' "$PASSWORD" > "$BETTING_GAME_HOME/release.password")
+           printf '%s' "$password" > "$BETTING_GAME_HOME/release.password")
+          (umask 077; base64 -d <<< "$key" > "$BETTING_GAME_HOME/release.keystore") \
+            || { echo "::error::TIKET_KEYSTORE_BASE64 is not complete. Copy it again, see README.md."; exit 1; }
+          "$JAVA_HOME/bin/keytool" -list -keystore "$BETTING_GAME_HOME/release.keystore" -alias release \
+            -storepass:file "$BETTING_GAME_HOME/release.password" > /dev/null 2>&1 \
+            || { echo "::error::The key cannot be opened. Copy TIKET_KEYSTORE_BASE64 and TIKET_KEYSTORE_PASSWORD again, see README.md."; exit 1; }
           printf 'EXPO_PUBLIC_SUPABASE_URL=%s\nEXPO_PUBLIC_SUPABASE_KEY=%s\n' "$EXPO_PUBLIC_SUPABASE_URL" "$EXPO_PUBLIC_SUPABASE_KEY" > app/.env
           BETTING_GAME_JDK="$JAVA_HOME" scripts/build-apk.sh
 
