@@ -1,0 +1,26 @@
+# secrets
+.env
+.env.*
+!.env.example
+google-services.json
+*service-account*.json
+*.keystore
+*.jks
+*.p8
+*.p12
+
+# build output
+node_modules/
+dist/
+app/android/
+app/ios/
+app/.expo/
+app/expo-env.d.ts
+*.apk
+*.aab
+
+# tooling
+supabase/.temp/
+supabase/.branches/
+.superpowers/
+*.log
