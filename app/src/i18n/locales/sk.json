@@ -11,10 +11,8 @@
   "points_other": "{{formatted}} bodov",
   "common": {
     "retry": "Skúsiť znova",
-    "cancel": "Zrušiť",
     "save": "Uložiť",
-    "loading": "Načítava sa",
-    "back": "Späť"
+    "loading": "Načítava sa"
   },
   "auth": {
     "tagline": "Tipuj s kamarátmi. Hrá sa o body, nie o peniaze.",
@@ -70,8 +68,7 @@
     "remove": "Odstrániť z tiketu",
     "started": "Zápas už začal. Odstráň ho z tiketu.",
     "full": "Na tikete môže byť najviac 10 zápasov.",
-    "stakeInvalid": "Zadaj celé číslo, aspoň 1.",
-    "placed": "Tiket je podaný"
+    "stakeInvalid": "Zadaj celé číslo, aspoň 1."
   },
   "bets": {
     "pending": "Čakajú na výsledok",
@@ -97,7 +94,6 @@
     "daysLeft_few": "Kolo končí o {{count}} dni",
     "daysLeft_many": "Kolo končí o {{count}} dňa",
     "daysLeft_other": "Kolo končí o {{count}} dní",
-    "endsToday": "Kolo končí dnes o polnoci",
     "rule": "Do celkového skóre sa počíta všetko nad 1000 bodov na konci kola.",
     "finishing": "Kolo {{number}} ešte čaká na výsledky.",
     "thisRound": "Toto kolo",

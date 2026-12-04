@@ -25,8 +25,8 @@ export const formatPoints = (points: number, lang: string) => new Intl.NumberFor
 export const formatOdds = (odds: number, lang: string) =>
   new Intl.NumberFormat(lang, { minimumFractionDigits: 2, maximumFractionDigits: 3 }).format(odds)
 
-/** In the phone's time zone. */
+/** In the phone's time zone. English dates are written day first, for players in Europe. */
 export const formatKickoff = (iso: string, lang: string) =>
-  new Intl.DateTimeFormat(lang, { weekday: 'short', day: 'numeric', month: 'numeric', hour: '2-digit', minute: '2-digit' }).format(
+  new Intl.DateTimeFormat(lang === 'en' ? 'en-GB' : lang, { weekday: 'short', day: 'numeric', month: 'numeric', hour: '2-digit', minute: '2-digit' }).format(
     new Date(iso),
   )

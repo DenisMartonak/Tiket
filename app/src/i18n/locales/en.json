@@ -9,10 +9,8 @@
   "points_other": "{{formatted}} points",
   "common": {
     "retry": "Try again",
-    "cancel": "Cancel",
     "save": "Save",
-    "loading": "Loading",
-    "back": "Back"
+    "loading": "Loading"
   },
   "auth": {
     "tagline": "Bet with your friends. For points, not money.",
@@ -66,8 +64,7 @@
     "remove": "Remove from slip",
     "started": "This match has started. Remove it to continue.",
     "full": "A slip can hold up to 10 matches.",
-    "stakeInvalid": "Enter a whole number, at least 1.",
-    "placed": "Bet placed"
+    "stakeInvalid": "Enter a whole number, at least 1."
   },
   "bets": {
     "pending": "Waiting for results",
@@ -91,7 +88,6 @@
   "leaderboard": {
     "daysLeft_one": "Round ends in {{count}} day",
     "daysLeft_other": "Round ends in {{count}} days",
-    "endsToday": "Round ends today at midnight",
     "rule": "Everything above 1000 points at the end of a round is added to your total.",
     "finishing": "Round {{number}} is still waiting for results.",
     "thisRound": "This round",

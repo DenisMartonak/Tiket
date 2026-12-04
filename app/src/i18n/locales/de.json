@@ -9,10 +9,8 @@
   "points_other": "{{formatted}} Punkte",
   "common": {
     "retry": "Erneut versuchen",
-    "cancel": "Abbrechen",
     "save": "Speichern",
-    "loading": "Wird geladen",
-    "back": "Zurück"
+    "loading": "Wird geladen"
   },
   "auth": {
     "tagline": "Wette mit Freunden. Um Punkte, nicht um Geld.",
@@ -66,8 +64,7 @@
     "remove": "Vom Wettschein entfernen",
     "started": "Das Spiel hat begonnen. Entferne es, um fortzufahren.",
     "full": "Ein Wettschein fasst höchstens 10 Spiele.",
-    "stakeInvalid": "Gib eine ganze Zahl ein, mindestens 1.",
-    "placed": "Wette abgegeben"
+    "stakeInvalid": "Gib eine ganze Zahl ein, mindestens 1."
   },
   "bets": {
     "pending": "Warten auf Ergebnisse",
@@ -91,7 +88,6 @@
   "leaderboard": {
     "daysLeft_one": "Runde endet in {{count}} Tag",
     "daysLeft_other": "Runde endet in {{count}} Tagen",
-    "endsToday": "Runde endet heute um Mitternacht",
     "rule": "Alles über 1000 Punkte am Rundenende zählt zur Gesamtwertung.",
     "finishing": "Runde {{number}} wartet noch auf Ergebnisse.",
     "thisRound": "Diese Runde",

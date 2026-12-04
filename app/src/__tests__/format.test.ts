@@ -20,6 +20,7 @@ test('points are grouped for the language', () => {
 test('kickoff shows the day and the time', () => {
   const text = formatKickoff('2026-12-05T17:30:00Z', 'en')
   expect(text).toMatch(/Sat/)
+  expect(text).toContain('5/12') // day first, as everywhere the app is used
   expect(text).toMatch(/\d{1,2}:\d{2}/)
 })
 

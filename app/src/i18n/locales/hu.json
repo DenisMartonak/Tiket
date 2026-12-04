@@ -9,10 +9,8 @@
   "points_other": "{{formatted}} pont",
   "common": {
     "retry": "Újra",
-    "cancel": "Mégse",
     "save": "Mentés",
-    "loading": "Betöltés",
-    "back": "Vissza"
+    "loading": "Betöltés"
   },
   "auth": {
     "tagline": "Fogadj a barátaiddal. Pontokért, nem pénzért.",
@@ -66,8 +64,7 @@
     "remove": "Törlés a szelvényről",
     "started": "A meccs már elkezdődött. Töröld a folytatáshoz.",
     "full": "Egy szelvényen legfeljebb 10 meccs lehet.",
-    "stakeInvalid": "Adj meg egy egész számot, legalább 1-et.",
-    "placed": "Fogadás leadva"
+    "stakeInvalid": "Adj meg egy egész számot, legalább 1-et."
   },
   "bets": {
     "pending": "Eredményre várnak",
@@ -91,7 +88,6 @@
   "leaderboard": {
     "daysLeft_one": "A kör {{count}} nap múlva ér véget",
     "daysLeft_other": "A kör {{count}} nap múlva ér véget",
-    "endsToday": "A kör ma éjfélkor ér véget",
     "rule": "A kör végén az 1000 pont feletti rész hozzáadódik az összpontszámhoz.",
     "finishing": "A(z) {{number}}. kör még eredményekre vár.",
     "thisRound": "Ez a kör",

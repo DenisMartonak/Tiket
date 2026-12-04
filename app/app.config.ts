@@ -1,0 +1,36 @@
+import type { ExpoConfig } from 'expo/config'
+import { existsSync } from 'fs'
+import { join } from 'path'
+
+// Notifications need this file from Firebase. Without it the app still builds and works.
+const firebase = './google-services.json'
+
+const config: ExpoConfig = {
+  name: 'Tiket',
+  slug: 'betting-game',
+  scheme: 'tiket',
+  version: '1.0.0',
+  orientation: 'portrait',
+  icon: './assets/icon.png',
+  userInterfaceStyle: 'light',
+  backgroundColor: '#EAF1F6',
+  android: {
+    package: 'sk.tiket.bettinggame',
+    versionCode: 1,
+    adaptiveIcon: { backgroundColor: '#1B4FA8', foregroundImage: './assets/adaptive-icon.png' },
+    // The picture picker needs none of these.
+    blockedPermissions: ['android.permission.CAMERA', 'android.permission.RECORD_AUDIO', 'android.permission.READ_EXTERNAL_STORAGE', 'android.permission.WRITE_EXTERNAL_STORAGE'],
+    ...(existsSync(join(__dirname, firebase)) ? { googleServicesFile: firebase } : {}),
+  },
+  web: { bundler: 'metro', output: 'single' },
+  plugins: [
+    'expo-router',
+    'expo-font',
+    'expo-image',
+    ['expo-localization', { supportedLocales: ['sk', 'cs', 'en', 'de', 'hu'] }],
+    ['expo-splash-screen', { backgroundColor: '#EAF1F6', image: './assets/splash.png', imageWidth: 160 }],
+    ['expo-notifications', { icon: './assets/notification.png', color: '#1B4FA8', defaultChannel: 'results' }],
+  ],
+}
+
+export default config
