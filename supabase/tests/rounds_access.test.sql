@@ -43,7 +43,7 @@ select results_eq('select rank::int, total_score from leaderboard order by rank,
 select is((select round_balance from leaderboard where user_id = t.uid(3)), 700::bigint, 'shows the current round balance');
 
 -- What a signed-in user may change
-select lives_ok($$update profiles set name = 'Anka', avatar_path = 'x/y.jpg' where id = t.uid(1)$$, 'can edit own name and picture');
+select lives_ok($$update profiles set name = 'Anka', avatar_path = t.uid(1) || '/y.jpg' where id = t.uid(1)$$, 'can edit own name and picture');
 select is((select name from profiles where id = t.uid(1)), 'Anka', 'the edit is stored');
 update profiles set name = 'Hacked' where id = t.uid(2);
 select is((select name from profiles where id = t.uid(2)), 'Player', 'cannot edit someone else');

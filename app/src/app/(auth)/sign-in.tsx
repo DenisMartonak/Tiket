@@ -1,0 +1,43 @@
+import { useRouter } from 'expo-router'
+import { useState } from 'react'
+import { useTranslation } from 'react-i18next'
+import { AuthScreen } from '@/components/AuthScreen'
+import { Button } from '@/components/Button'
+import { Field } from '@/components/Field'
+import { Txt } from '@/components/Txt'
+import { errorKey } from '@/lib/errors'
+import { supabase } from '@/lib/supabase'
+import { validEmail } from '@/lib/validation'
+import { colors } from '@/theme'
+
+export default function SignIn() {
+  const { t } = useTranslation()
+  const router = useRouter()
+  const [email, setEmail] = useState('')
+  const [password, setPassword] = useState('')
+  const [checked, setChecked] = useState(false)
+  const [busy, setBusy] = useState(false)
+  const [failure, setFailure] = useState<unknown>(null)
+
+  async function submit() {
+    setChecked(true)
+    setFailure(null)
+    if (!validEmail(email) || !password) return
+    setBusy(true)
+    const { error } = await supabase.auth.signInWithPassword({ email: email.trim(), password })
+    setBusy(false)
+    setFailure(error)
+  }
+
+  return (
+    <AuthScreen>
+      <Field label={t('auth.email')} value={email} onChangeText={setEmail} autoComplete="email" keyboardType="email-address"
+        autoCapitalize="none" error={checked && !validEmail(email) ? t('auth.emailInvalid') : null} />
+      <Field label={t('auth.password')} value={password} onChangeText={setPassword} autoComplete="current-password" secureTextEntry />
+      {failure ? <Txt color={colors.lost} accessibilityRole="alert">{t(errorKey(failure))}</Txt> : null}
+      <Button label={t('auth.signIn')} onPress={submit} busy={busy} disabled={!password} />
+      <Button kind="plain" label={t('auth.toSignUp')} onPress={() => router.replace('/sign-up')} />
+      <Txt kind="small" color={colors.mute}>{t('auth.forgot')}</Txt>
+    </AuthScreen>
+  )
+}
