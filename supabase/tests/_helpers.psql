@@ -1,0 +1,38 @@
+-- Shared by the test files. Runs inside each file's transaction.
+create extension if not exists pgtap with schema extensions;
+set search_path = public, extensions;
+create schema t;
+grant usage on schema t to anon, authenticated, service_role;
+
+create function t.uid(n int) returns uuid language sql immutable as
+$$ select ('00000000-0000-0000-0000-' || lpad(n::text, 12, '0'))::uuid $$;
+
+create function t.new_user(n int, p_name text) returns uuid language sql as
+$$ insert into auth.users (id, email, raw_user_meta_data)
+   values (t.uid(n), 'user' || n || '@test.local',
+     case when p_name is null then '{}'::jsonb else jsonb_build_object('name', p_name) end)
+   returning id $$;
+
+-- Act as a signed-in user. Undo with: reset role.
+create function t.login(n int) returns void language plpgsql as $$
+begin
+  perform set_config('request.jwt.claims', json_build_object('sub', t.uid(n), 'role', 'authenticated')::text, true);
+  perform set_config('role', 'authenticated', true);
+end $$;
+
+create function t.new_match(p_id text, p_starts timestamptz default now() + interval '2 hours',
+  p_h numeric default 2, p_d numeric default 3, p_a numeric default 4, p_league int default 236)
+returns void language sql as
+$$ insert into public.matches (id, league_id, home_team_id, away_team_id, home_name, away_name,
+     starts_at, odds_home, odds_draw, odds_away, odds_updated_at)
+   values (p_id, p_league, 1, 2, 'Home ' || p_id, 'Away ' || p_id, p_starts, p_h, p_d, p_a, now()) $$;
+
+-- A round that is comfortably open, whatever day the tests run on.
+create function t.open_round() returns void language plpgsql as $$
+begin
+  delete from public.balances; delete from public.rounds;
+  update public.settings set value = (date_trunc('week', now() at time zone 'Europe/Bratislava')::date)::text
+    where key = 'round_anchor';
+  perform public.ensure_round();
+end $$;
+grant execute on all functions in schema t to anon, authenticated, service_role;
